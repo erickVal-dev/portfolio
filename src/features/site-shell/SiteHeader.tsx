@@ -13,7 +13,7 @@ type SiteHeaderProps = {
   contact: ContactDetails;
 };
 
-/** Floating pill header: name, section links, contact links and résumé. */
+/** Floating pill header: name, section links, contact links and resume. */
 export function SiteHeader({ name, contact }: SiteHeaderProps) {
   const links = getContactLinks(contact);
 
@@ -35,7 +35,7 @@ export function SiteHeader({ name, contact }: SiteHeaderProps) {
             icon={links.resume.icon}
             className="ml-1 max-lg:hidden"
           >
-            Résumé<span className="sr-only"> (PDF)</span>
+            Resume<span className="sr-only"> (PDF)</span>
           </ButtonLink>
           <MobileMenu resume={links.resume} />
         </div>

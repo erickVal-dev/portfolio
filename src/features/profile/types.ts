@@ -4,7 +4,7 @@ import type { ImageAsset } from "@/lib/image-asset";
 export type ContactDetails = {
   email: string;
   linkedinUrl: string;
-  /** Path of the résumé PDF in public/. */
+  /** Path of the resume PDF in public/. */
   resumeHref: string;
 };
 

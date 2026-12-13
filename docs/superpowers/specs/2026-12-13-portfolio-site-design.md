@@ -74,7 +74,7 @@ than a template.
 
 ## Content and privacy rules
 
-- No phone number on the site; it appears only in the résumé PDF.
+- No phone number on the site; it appears only in the resume PDF.
 - Avida screenshots come from test accounts. Emails, phone numbers, invoice
   numbers and real coaches' photos are blurred.
 - DiegoPreviene: no prices, quotes or private conversations; his old site and

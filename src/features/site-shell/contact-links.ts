@@ -20,6 +20,6 @@ export function getContactLinks(contact: ContactDetails) {
       label: `Email ${contact.email}`,
       icon: "mail",
     },
-    resume: { href: contact.resumeHref, label: "Résumé (PDF)", icon: "file" },
+    resume: { href: contact.resumeHref, label: "Resume (PDF)", icon: "file" },
   } as const satisfies Record<string, ContactLink>;
 }
