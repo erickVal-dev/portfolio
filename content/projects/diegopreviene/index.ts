@@ -1,4 +1,4 @@
-import type { Project } from "@/features/projects";
+import { type Project, standardCaseStudySections } from "@/features/projects";
 
 import landingPageDesktop from "./landing-page-desktop.png";
 import landingPageMobileGoals from "./landing-page-mobile-goals.png";
@@ -36,7 +36,7 @@ export const diegoPreviene: Project = {
       { value: "3", label: "design rounds before approval" },
       { value: "4", label: "phases scoped and priced" },
     ],
-    sections: {
+    sections: standardCaseStudySections({
       problem: {
         title: "A one-person business that needed leads, not admin work",
         blocks: [
@@ -171,6 +171,6 @@ export const diegoPreviene: Project = {
           },
         ],
       },
-    },
+    }),
   },
 };

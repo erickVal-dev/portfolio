@@ -27,7 +27,8 @@ well-crafted UI over generic template patterns.
   next to it (`content/profile/`, `content/projects/<slug>/`). Routes import it
   and pass it to features as props; features, `src/components` and `src/lib`
   never import content (ESLint enforces this). Content may import types from
-  `src/lib` and types or validators from a feature's public entry point.
+  `src/lib` and types, validators or builders (such as `defineProjects`) from a
+  feature's public entry point.
 - `public/`: static assets with descriptive file names.
 - `@/*` resolves to `src/*`; `@content/*` resolves to `content/*`.
 

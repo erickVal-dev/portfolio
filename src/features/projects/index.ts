@@ -1,3 +1,4 @@
+export { standardCaseStudySections } from "./case-study-sections";
 export { CaseStudy } from "./CaseStudy";
 export {
   defineProjects,

@@ -1,4 +1,4 @@
-import { caseStudyParts, getCaseStudyPartId } from "./case-study-parts";
+import { getCaseStudySectionId } from "./case-study-sections";
 import { CaseStudyBlock } from "./CaseStudyBlock";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyToc } from "./CaseStudyToc";
@@ -11,10 +11,14 @@ type CaseStudyProps = {
   nextProject?: Project;
 };
 
-/** A project's case study page: header, cover, key facts and the five parts. */
+/** A project's case study page: header, cover, key facts and its sections. */
 export function CaseStudy({ project, nextProject }: CaseStudyProps) {
   const { slug, caseStudy } = project;
   const headingId = `${slug}-case-study-heading`;
+  const sections = caseStudy.sections.map((section) => ({
+    ...section,
+    id: getCaseStudySectionId(slug, section.key),
+  }));
 
   return (
     <>
@@ -30,35 +34,33 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
           />
           <FactList facts={caseStudy.facts} />
           <div className="grid gap-6 pt-12 pb-20 lg:grid-cols-[var(--spacing-rail)_1fr] lg:gap-18 lg:pt-20 lg:pb-28">
-            <CaseStudyToc slug={slug} />
+            <CaseStudyToc
+              entries={sections.map(({ id, label }) => ({ id, label }))}
+            />
             <div className="max-w-175">
-              {caseStudyParts.map(({ key, label }) => {
-                const section = caseStudy.sections[key];
-                const sectionId = getCaseStudyPartId(slug, key);
-                return (
-                  <section
-                    key={key}
-                    id={sectionId}
-                    aria-labelledby={`${sectionId}-heading`}
-                    className="reveal pb-16 last:pb-0 lg:pb-18"
+              {sections.map((section) => (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  aria-labelledby={`${section.id}-heading`}
+                  className="reveal pb-16 last:pb-0 lg:pb-18"
+                >
+                  <p className="eyebrow text-muted">{section.label}</p>
+                  <h2
+                    id={`${section.id}-heading`}
+                    className="mt-2.5 mb-5 font-display text-case-section font-bold tracking-display"
                   >
-                    <p className="eyebrow text-muted">{label}</p>
-                    <h2
-                      id={`${sectionId}-heading`}
-                      className="mt-2.5 mb-5 font-display text-case-section font-bold tracking-display"
-                    >
-                      {section.title}
-                    </h2>
-                    {section.blocks.map((block, index) => (
-                      <CaseStudyBlock
-                        key={index}
-                        block={block}
-                        theme={project.theme}
-                      />
-                    ))}
-                  </section>
-                );
-              })}
+                    {section.title}
+                  </h2>
+                  {section.blocks.map((block, index) => (
+                    <CaseStudyBlock
+                      key={index}
+                      block={block}
+                      theme={project.theme}
+                    />
+                  ))}
+                </section>
+              ))}
             </div>
           </div>
         </div>

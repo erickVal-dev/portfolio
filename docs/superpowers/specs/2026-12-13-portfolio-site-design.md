@@ -43,7 +43,11 @@ than a template.
 - `/`: hero, selected work (three project bands), AI practices, experience,
   contact (the footer, on every page).
 - `/projects/<slug>`: header, cover image, three key facts, a sticky table of
-  contents on wide screens, the five parts, then a link to the next project.
+  contents on wide screens, the case study's sections, then a link to the next
+  project. DiegoPreviene and SUPROM tell one story each, in five parts (problem,
+  discovery, scope, results, lessons). Avida covers several features, so it has
+  an overview, one section per feature (problem, what I built, result), and
+  lessons.
 - `not-found`, `sitemap.xml`, `robots.txt`, an "EV" tab icon and a static
   1200×630 link-preview image shared by every page.
 - The preview image (`src/app/opengraph-image.png`) and its alt text repeat
@@ -61,11 +65,15 @@ than a template.
 - Content is typed TypeScript in `content/`, imported through `@content/*`.
   Routes read it and pass it to features as props; features never import
   content (ESLint enforces this). Content imports types from `src/lib` and
-  from features, and `defineProjects` from the projects feature.
-- A case study is a record over the five parts defined once in
-  `case-study-parts.ts`, so skipping a part fails the type check. Its body
-  is a list of typed blocks rendered by one exhaustive switch.
-- `defineProjects` rejects duplicate slugs when the content loads.
+  from features, and `defineProjects` and `standardCaseStudySections` from the
+  projects feature.
+- A case study is an ordered list of sections, each with a key, label, title
+  and blocks. `standardCaseStudySections` builds the five standard parts and
+  requires all of them, so skipping one fails the type check. Blocks are typed
+  and rendered by one exhaustive switch.
+- `defineProjects` rejects duplicate slugs, and duplicate section keys within a
+  case study, when the content loads.
+- Contact links (LinkedIn, email, resume) open in a new tab.
 - Images are statically imported next to their content, so Next.js knows their
   size and generates blur placeholders.
 - Single sources: contact details and identity in `content/profile`, section

@@ -4,23 +4,19 @@ import { useMemo } from "react";
 
 import { useActiveSection } from "@/lib/use-active-section";
 
-import { caseStudyParts, getCaseStudyPartId } from "./case-study-parts";
-
-type CaseStudyTocProps = {
-  slug: string;
+type CaseStudyTocEntry = {
+  /** Id of the section the entry links to. */
+  id: string;
+  label: string;
 };
 
-/** Sticky table of contents for wide screens, marking the part being read. */
-export function CaseStudyToc({ slug }: CaseStudyTocProps) {
-  const sections = useMemo(
-    () =>
-      caseStudyParts.map(({ key, label }) => ({
-        id: getCaseStudyPartId(slug, key),
-        label,
-      })),
-    [slug],
-  );
-  const sectionIds = useMemo(() => sections.map(({ id }) => id), [sections]);
+type CaseStudyTocProps = {
+  entries: readonly CaseStudyTocEntry[];
+};
+
+/** Sticky table of contents for wide screens, marking the section being read. */
+export function CaseStudyToc({ entries }: CaseStudyTocProps) {
+  const sectionIds = useMemo(() => entries.map(({ id }) => id), [entries]);
   const activeId = useActiveSection(sectionIds);
 
   return (
@@ -28,7 +24,7 @@ export function CaseStudyToc({ slug }: CaseStudyTocProps) {
       aria-label="On this page"
       className="sticky top-25 hidden gap-1 self-start text-ui lg:grid"
     >
-      {sections.map(({ id, label }) => (
+      {entries.map(({ id, label }) => (
         <a
           key={id}
           href={`#${id}`}

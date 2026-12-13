@@ -1,7 +1,5 @@
 import type { ImageAsset } from "@/lib/image-asset";
 
-import type { CaseStudyPartKey } from "./case-study-parts";
-
 /** Each project's colour, used for its band, case-study header and phone stage. */
 export type ProjectTheme = "butter" | "sage" | "sky";
 
@@ -40,7 +38,12 @@ export type ContentBlock =
   | { kind: "flow"; steps: readonly string[]; caption: string }
   | { kind: "figure"; media: ProjectMedia; caption: string };
 
+/** One section of a case study, with its own entry in the table of contents. */
 export type CaseStudySection = {
+  /** Unique within the case study; part of the section's anchor. */
+  key: string;
+  /** Short name shown above the title and in the table of contents. */
+  label: string;
   title: string;
   blocks: readonly ContentBlock[];
 };
@@ -49,7 +52,11 @@ export type CaseStudy = {
   lede: string;
   details: readonly ProjectDetail[];
   facts: readonly [ProjectFact, ProjectFact, ProjectFact];
-  sections: Readonly<Record<CaseStudyPartKey, CaseStudySection>>;
+  /**
+   * In reading order. A case study that tells one story uses
+   * standardCaseStudySections; one made of several features lists its own.
+   */
+  sections: readonly CaseStudySection[];
 };
 
 export type Project = {

@@ -1,4 +1,4 @@
-import type { Project } from "@/features/projects";
+import { type Project, standardCaseStudySections } from "@/features/projects";
 
 import home from "./home.png";
 import projectRegistration from "./project-registration.png";
@@ -43,7 +43,7 @@ export const suprom: Project = {
         label: "roles: student, advisor, judge and coordinator",
       },
     ],
-    sections: {
+    sections: standardCaseStudySections({
       problem: {
         title: "Proposals lost in email",
         blocks: [
@@ -136,6 +136,6 @@ export const suprom: Project = {
           },
         ],
       },
-    },
+    }),
   },
 };
