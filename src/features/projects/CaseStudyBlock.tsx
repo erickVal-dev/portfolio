@@ -103,29 +103,22 @@ function FlowSteps({
 }) {
   return (
     <figure className="my-7">
-      <ol className="grid gap-2 lg:auto-cols-fr lg:grid-flow-col">
+      {/* Lines run only between steps: across on wide screens, down on narrow. */}
+      <ol className="grid lg:auto-cols-fr lg:grid-flow-col">
         {steps.map((step, index) => (
-          <li key={step} className="flex gap-2 max-lg:flex-col">
-            <p className="flex-1 rounded-2xl border border-line bg-surface p-4 text-ui">
-              {/* The list already numbers the steps for screen readers. */}
-              <span
-                aria-hidden="true"
-                className="mb-1.5 block eyebrow text-accent"
-              >
-                {index + 1}
-              </span>
-              {step}
-            </p>
-            {index < steps.length - 1 && (
-              <Icon
-                name="arrow-right"
-                className="size-4 self-center text-muted max-lg:rotate-90"
-              />
-            )}
+          <li
+            key={step}
+            className="flex flex-col justify-center border-accent py-4 text-center text-ui not-first:border-t max-lg:first:pt-0 max-lg:last:pb-0 lg:px-4 lg:py-2 lg:not-first:border-t-0 lg:not-first:border-l"
+          >
+            {/* The list already numbers the steps for screen readers. */}
+            <span aria-hidden="true" className="mb-1.5 eyebrow text-accent">
+              {index + 1}
+            </span>
+            {step}
           </li>
         ))}
       </ol>
-      <figcaption className="mt-2.5 text-sm text-muted">{caption}</figcaption>
+      <figcaption className="mt-5 text-sm text-muted">{caption}</figcaption>
     </figure>
   );
 }
