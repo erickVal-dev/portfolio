@@ -10,10 +10,10 @@ type AiPracticesProps = {
 
 /**
  * Practices grouped by "what worked" and "what I watch for": a table on wide
- * screens, stacked rows on narrow ones. Burgundy lines run only between the
- * columns and between the groups, and every cell is centred. Its columns are
- * the ones the experience timeline uses (the rail, title column and gutter
- * tokens).
+ * screens, stacked rows on narrow ones. A burgundy cross divides the groups
+ * from each other and from their practices, and every cell is centred. Its
+ * columns are the ones the experience timeline uses (the rail, title column
+ * and gutter tokens).
  */
 export function AiPractices({ id, content }: AiPracticesProps) {
   return (
@@ -61,7 +61,7 @@ export function AiPractices({ id, content }: AiPracticesProps) {
                       {practice.title}
                     </h3>
                   </td>
-                  <td className="max-w-[40em] border-accent py-7 text-muted max-lg:block max-lg:pt-0 max-lg:pb-5 lg:border-l lg:px-gutter">
+                  <td className="max-w-[40em] py-7 text-muted max-lg:block max-lg:pt-0 max-lg:pb-5 lg:px-gutter">
                     {practice.description}
                   </td>
                 </tr>
