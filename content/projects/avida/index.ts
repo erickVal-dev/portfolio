@@ -27,7 +27,7 @@ export const avida: Project = {
     ],
   },
   caseStudy: {
-    lede: "A fitness and nutrition coaching app, mostly for US clients, with coaches ranging from a handful of clients to thousands. I owned features from request to release; the ones here gave new clients, coaches and the support team context they were missing.",
+    lede: "A fitness and nutrition coaching app, mostly for US clients, with coaches ranging from a handful of clients to thousands. I owned features from request to release. The ones here gave new clients, coaches and the support team context they were missing.",
     details: [
       {
         label: "My role",
