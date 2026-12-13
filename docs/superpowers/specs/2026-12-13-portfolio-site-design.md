@@ -33,8 +33,10 @@ than a template.
   separated by vertical dividers that hide at the start of each line.
 - Hero: photo beside the headline on wide screens; on phones, location and
   languages sit above a centred photo and the name is left to the header.
-- Scroll reveal is CSS-only, off when the user prefers reduced motion or the
-  browser lacks scroll-driven animations; content is always in the HTML.
+- Sections fade in once, over 0.7s, the first time they scroll into view
+  (`RevealOnScroll` in the site shell drives the `reveal` utility). Content on
+  screen at load never fades, everything stays visible without JavaScript, and
+  reduced motion turns the effect off.
 
 ## Pages
 
@@ -76,7 +78,8 @@ than a template.
 - Avida screenshots come from test accounts. Emails, phone numbers, invoice
   numbers and real coaches' photos are blurred.
 - DiegoPreviene: no prices, quotes or private conversations; his old site and
-  other advisors' sites are not shown.
+  other advisors' sites are not shown. The design's made-up booking notice is
+  blurred in the screenshots, since booking was never built.
 - SUPROM: teammates and advisors are not named.
 - Photos are stripped of EXIF and GPS data before they are committed.
 

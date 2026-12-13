@@ -36,7 +36,7 @@ export const suprom: Project = {
       { value: "4 → 2", label: "people on the team, mid-project" },
       {
         value: "~25",
-        label: "proposals in one semester, for Computer Science alone",
+        label: "proposals in one semester, for Computer Engineering alone",
       },
       {
         value: "4",
@@ -49,7 +49,7 @@ export const suprom: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "Students sent their capstone proposals and documents by email, and it wasn’t always clear where to send what. Board members told us that managing proposals over email got messy. In my semester there were around 25 proposals for Computer Science alone.",
+            text: "Students sent their capstone proposals and documents by email, and it wasn’t always clear where to send what. Board members told us that managing proposals over email got messy. In my semester there were around 25 proposals for Computer Engineering alone.",
           },
           {
             kind: "callout",
@@ -79,7 +79,7 @@ export const suprom: Project = {
           },
           {
             kind: "paragraph",
-            text: "With half the team and a fixed graduation date, we narrowed the scope to Computer Science, and I took over the missing work. We had to defend the smaller team and scope to the board, and they accepted the changes.",
+            text: "With half the team and a fixed graduation date, we narrowed the scope to Computer Engineering, and I took over the missing work. We had to defend the smaller team and scope to the board, and they accepted the changes.",
           },
           { kind: "subheading", text: "What we kept" },
           {

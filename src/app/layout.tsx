@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
 
 import { profile } from "@content/profile";
-import { SiteFooter, SiteHeader } from "@/features/site-shell";
+import { RevealOnScroll, SiteFooter, SiteHeader } from "@/features/site-shell";
 
 import { baseOpenGraph } from "@/app/site-metadata";
 
@@ -58,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           location={profile.location}
           contact={profile.contact}
         />
+        <RevealOnScroll />
       </body>
     </html>
   );
