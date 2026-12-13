@@ -15,10 +15,16 @@ type CaseStudyProps = {
 export function CaseStudy({ project, nextProject }: CaseStudyProps) {
   const { slug, caseStudy } = project;
   const headingId = `${slug}-case-study-heading`;
-  const sections = caseStudy.sections.map((section) => ({
-    ...section,
-    id: getCaseStudySectionId(slug, section.key),
-  }));
+  const sections = caseStudy.sections.map(
+    ({ key, label, title, heading = "title", blocks }) => ({
+      id: getCaseStudySectionId(slug, key),
+      label,
+      ...(heading === "label"
+        ? { heading: label, kicker: title }
+        : { heading: title, kicker: label }),
+      blocks,
+    }),
+  );
 
   return (
     <>
@@ -45,12 +51,12 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
                   aria-labelledby={`${section.id}-heading`}
                   className="reveal pb-16 last:pb-0 lg:pb-18"
                 >
-                  <p className="eyebrow text-muted">{section.label}</p>
+                  <p className="eyebrow text-muted">{section.kicker}</p>
                   <h2
                     id={`${section.id}-heading`}
                     className="mt-2.5 mb-5 font-display text-case-section font-bold tracking-display"
                   >
-                    {section.title}
+                    {section.heading}
                   </h2>
                   {section.blocks.map((block, index) => (
                     <CaseStudyBlock

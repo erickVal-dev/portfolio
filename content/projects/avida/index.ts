@@ -69,6 +69,7 @@ export const avida: Project = {
         key: "first-steps",
         label: "First steps",
         title: "A clear path through the first days",
+        heading: "label",
         blocks: [
           { kind: "subheading", text: "The problem" },
           {
@@ -91,6 +92,7 @@ export const avida: Project = {
         key: "month-one-recap",
         label: "Month-one recap",
         title: "Showing clients what their first month achieved",
+        heading: "label",
         blocks: [
           { kind: "subheading", text: "The problem" },
           {
@@ -113,6 +115,7 @@ export const avida: Project = {
         key: "user-history",
         label: "User History",
         title: "One timeline of everything a client does",
+        heading: "label",
         blocks: [
           { kind: "subheading", text: "The problem" },
           {
@@ -151,6 +154,7 @@ export const avida: Project = {
         key: "support-context",
         label: "Support context",
         title: "Client details on every ticket, without a lookup",
+        heading: "label",
         blocks: [
           { kind: "subheading", text: "The problem" },
           {

@@ -42,9 +42,14 @@ export type ContentBlock =
 export type CaseStudySection = {
   /** Unique within the case study; part of the section's anchor. */
   key: string;
-  /** Short name shown above the title and in the table of contents. */
+  /** Short name, used in the table of contents. */
   label: string;
   title: string;
+  /**
+   * Which line is the big heading; the other sits small above it. Usually the
+   * title; a section about one feature leads with the feature's name instead.
+   */
+  heading?: "title" | "label";
   blocks: readonly ContentBlock[];
 };
 
