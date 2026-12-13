@@ -46,8 +46,9 @@ export type CaseStudySection = {
   label: string;
   title: string;
   /**
-   * Which line is the big heading; the other sits small above it. Usually the
-   * title; a section about one feature leads with the feature's name instead.
+   * Which line is the heading. Usually the title, with the label small above
+   * it; a section about one feature leads with the feature's name (the label),
+   * with the title below it as a subtitle.
    */
   heading?: "title" | "label";
   blocks: readonly ContentBlock[];

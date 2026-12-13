@@ -1,10 +1,12 @@
+import { joinClassNames } from "@/lib/class-names";
+
 import { getCaseStudySectionId } from "./case-study-sections";
 import { CaseStudyBlock } from "./CaseStudyBlock";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyToc } from "./CaseStudyToc";
 import { MediaFrame } from "./MediaFrame";
 import { NextProjectLink } from "./NextProjectLink";
-import type { Project, ProjectFact } from "./types";
+import type { CaseStudySection, Project, ProjectFact } from "./types";
 
 type CaseStudyProps = {
   project: Project;
@@ -15,16 +17,10 @@ type CaseStudyProps = {
 export function CaseStudy({ project, nextProject }: CaseStudyProps) {
   const { slug, caseStudy } = project;
   const headingId = `${slug}-case-study-heading`;
-  const sections = caseStudy.sections.map(
-    ({ key, label, title, heading = "title", blocks }) => ({
-      id: getCaseStudySectionId(slug, key),
-      label,
-      ...(heading === "label"
-        ? { heading: label, kicker: title }
-        : { heading: title, kicker: label }),
-      blocks,
-    }),
-  );
+  const sections = caseStudy.sections.map((section) => ({
+    ...section,
+    id: getCaseStudySectionId(slug, section.key),
+  }));
 
   return (
     <>
@@ -51,13 +47,10 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
                   aria-labelledby={`${section.id}-heading`}
                   className="reveal pb-16 last:pb-0 lg:pb-18"
                 >
-                  <p className="eyebrow text-muted">{section.kicker}</p>
-                  <h2
-                    id={`${section.id}-heading`}
-                    className="mt-2.5 mb-5 font-display text-case-section font-bold tracking-display"
-                  >
-                    {section.heading}
-                  </h2>
+                  <SectionTitle
+                    section={section}
+                    headingId={`${section.id}-heading`}
+                  />
                   {section.blocks.map((block, index) => (
                     <CaseStudyBlock
                       key={index}
@@ -72,6 +65,46 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
         </div>
       </article>
       {nextProject && <NextProjectLink project={nextProject} />}
+    </>
+  );
+}
+
+const headingClassName =
+  "font-display text-case-section font-bold tracking-display";
+
+/**
+ * A section's label and title. Usually the label sits small above the title;
+ * a section about one feature leads with the feature's name instead, with the
+ * title below it as a subtitle.
+ */
+function SectionTitle({
+  section,
+  headingId,
+}: {
+  section: CaseStudySection;
+  headingId: string;
+}) {
+  if (section.heading === "label") {
+    return (
+      <>
+        <h2 id={headingId} className={headingClassName}>
+          {section.label}
+        </h2>
+        <p className="mt-3 mb-6 max-w-[40em] text-lede text-muted">
+          {section.title}
+        </p>
+      </>
+    );
+  }
+  return (
+    <>
+      <p className="eyebrow text-muted">{section.label}</p>
+      <h2
+        id={headingId}
+        className={joinClassNames("mt-2.5 mb-5", headingClassName)}
+      >
+        {section.title}
+      </h2>
     </>
   );
 }

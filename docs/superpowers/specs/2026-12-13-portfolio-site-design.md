@@ -47,7 +47,8 @@ than a template.
   project. DiegoPreviene and SUPROM tell one story each, in five parts (problem,
   discovery, scope, results, lessons). Avida covers several features, so it has
   an overview, one section per feature (problem, what I built, result), and
-  lessons. Feature sections lead with the feature's name as the heading.
+  lessons. Feature sections lead with the feature's name as the heading, with
+  a one-line subtitle below it.
 - `not-found`, `sitemap.xml`, `robots.txt`, an "EV" tab icon and a static
   1200×630 link-preview image shared by every page.
 - The preview image (`src/app/opengraph-image.png`) and its alt text repeat
