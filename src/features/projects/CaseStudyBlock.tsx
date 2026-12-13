@@ -68,16 +68,14 @@ export function CaseStudyBlock({ block, theme }: CaseStudyBlockProps) {
 
 function PhaseList({ phases }: { phases: readonly Phase[] }) {
   return (
-    <ol className="my-7 grid gap-3 sm:grid-cols-2">
+    // Lines run only between phases: a cross on two columns, rules on one.
+    <ol className="my-2 grid sm:grid-cols-2">
       {phases.map((phase) => {
         const isDelivered = phase.status === "delivered";
         return (
           <li
             key={phase.name}
-            className={joinClassNames(
-              "rounded-2xl border bg-surface px-5 py-4.5",
-              isDelivered ? "border-accent ring-1 ring-accent" : "border-line",
-            )}
+            className="border-accent py-5 not-first:border-t sm:odd:pr-6 sm:even:border-l sm:even:pl-6 sm:nth-[-n+2]:border-t-0"
           >
             <p
               className={joinClassNames(
