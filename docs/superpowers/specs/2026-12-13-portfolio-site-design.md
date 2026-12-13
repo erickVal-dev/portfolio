@@ -1,0 +1,78 @@
+# Portfolio site: first edition
+
+Date: 2026-12-13. Status: built on the `firstEdition` branch.
+
+## Intent
+
+A portfolio for a software engineer moving into product management, first
+used for the Method 2027 Summer Residency (Product Management Resident)
+application. A reviewer should understand within a minute who Erick is, what
+he has shipped and how he thinks about problems, and be able to read a full
+case study for each project.
+
+The site is itself a product-taste signal: specific, well-crafted UI rather
+than a template.
+
+## Goals and non-goals
+
+- Goals: a home page with three projects, AI practices, experience and
+  contact; one case-study page per project covering problem, discovery,
+  scope, results and lessons; fast, accessible, readable on any screen.
+- Non-goals: a blog, a CMS, analytics, dark mode, a contact form.
+- Anti-goals: invented metrics or claims; private data from clients,
+  employers or classmates; a look that reads as a generic template.
+
+## Design
+
+- Light background, a floating pill header, burgundy accent.
+- Fonts: Funnel Display for headings, Funnel Sans for text, Geist Mono for
+  small labels.
+- Each project has a pastel colour (butter, sage, sky) used for its home-page
+  band, its case-study header and its phone stage.
+- Short metadata lists (location and languages, project context, tags) are
+  separated by vertical dividers that hide at the start of each line.
+- Hero: photo beside the headline on wide screens; on phones, location and
+  languages sit above a centred photo and the name is left to the header.
+- Scroll reveal is CSS-only, off when the user prefers reduced motion or the
+  browser lacks scroll-driven animations; content is always in the HTML.
+
+## Pages
+
+- `/`: hero, selected work (three project bands), AI practices, experience,
+  contact (the footer, on every page).
+- `/projects/<slug>`: header, cover image, three key facts, a sticky table of
+  contents on wide screens, the five parts, then a link to the next project.
+- `not-found`, `sitemap.xml`, `robots.txt`, an "EV" tab icon and a static
+  1200×630 link-preview image shared by every page.
+
+## Architecture
+
+- Content is typed TypeScript in `content/`, imported through `@content/*`.
+  Routes read it and pass it to features as props; features never import
+  content. Content imports types (and `defineProjects`) from features.
+- A case study is a record over the five parts defined once in
+  `case-study-sections.ts`, so skipping a part fails the type check. Its body
+  is a list of typed blocks rendered by one exhaustive switch.
+- `defineProjects` rejects duplicate slugs when the content loads.
+- Images are statically imported next to their content, so Next.js knows their
+  size and generates blur placeholders.
+- Single sources: contact details and identity in `content/profile`, section
+  ids and labels in `src/lib/navigation.ts`, design tokens in `@theme`, one
+  `useActiveSection` hook for both the header and the table of contents.
+
+## Content and privacy rules
+
+- No phone number on the site; it appears only in the résumé PDF.
+- Avida screenshots come from test accounts. Emails, phone numbers, invoice
+  numbers and real coaches' photos are blurred.
+- DiegoPreviene: no prices, quotes or private conversations; his old site and
+  other advisors' sites are not shown.
+- SUPROM: teammates and advisors are not named.
+- Photos are stripped of EXIF and GPS data before they are committed.
+
+## Open items
+
+- The statement-of-work excerpt for DiegoPreviene is not shown until Erick
+  approves a crop.
+- The case-study copy, especially the Avida and SUPROM lessons, needs Erick's
+  review.

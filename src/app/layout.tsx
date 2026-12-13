@@ -31,7 +31,6 @@ export const metadata: Metadata = {
     ...baseOpenGraph,
     title: siteTitle,
     description: profile.description,
-    url: "/",
   },
   twitter: { card: "summary_large_image" },
 };

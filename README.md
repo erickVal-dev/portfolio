@@ -38,7 +38,7 @@ src/app/              Routes, layouts, metadata and page composition
 src/features/<name>/  Feature code, exposed through its index.ts
 src/components/ui/    UI primitives shared across features
 src/lib/              Shared infrastructure, named by responsibility
-content/              Case studies and other written content
+content/              Typed written content and its images, by topic
 docs/superpowers/     Design specs and implementation plans
 ```
 

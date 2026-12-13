@@ -23,9 +23,12 @@ well-crafted UI over generic template patterns.
 - `src/components/ui/`: UI primitives used by more than one feature.
 - `src/lib/`: shared infrastructure, named by responsibility (no `utils`,
   `helpers` or `common` dumping grounds).
-- `content/`: reserved for case studies and other written content.
+- `content/`: the site's written content as typed TypeScript, with its images
+  next to it (`content/profile/`, `content/projects/<slug>/`). Routes import it
+  and pass it to features as props; features never import content. Content
+  may import types and validators from a feature's public entry point.
 - `public/`: static assets with descriptive file names.
-- `@/*` resolves to `src/*`.
+- `@/*` resolves to `src/*`; `@content/*` resolves to `content/*`.
 
 Create a folder only when it holds real code. Search existing code and
 installed packages before writing something new.

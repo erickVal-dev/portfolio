@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 
 import { projects } from "@content/projects";
@@ -14,11 +14,15 @@ export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/projects/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/projects/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const project = findProject(projects, (await params).slug);
   if (!project) return {};
+
+  // This openGraph object replaces the layout's, so keep its preview image.
+  const { openGraph: parentOpenGraph } = await parent;
 
   const href = getProjectHref(project.slug);
   return {
@@ -31,6 +35,7 @@ export async function generateMetadata({
       title: project.name,
       description: project.summary,
       url: href,
+      images: parentOpenGraph?.images,
     },
   };
 }
