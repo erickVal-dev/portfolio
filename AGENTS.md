@@ -25,8 +25,9 @@ well-crafted UI over generic template patterns.
   `helpers` or `common` dumping grounds).
 - `content/`: the site's written content as typed TypeScript, with its images
   next to it (`content/profile/`, `content/projects/<slug>/`). Routes import it
-  and pass it to features as props; features never import content. Content
-  may import types and validators from a feature's public entry point.
+  and pass it to features as props; features, `src/components` and `src/lib`
+  never import content (ESLint enforces this). Content may import types from
+  `src/lib` and types or validators from a feature's public entry point.
 - `public/`: static assets with descriptive file names.
 - `@/*` resolves to `src/*`; `@content/*` resolves to `content/*`.
 

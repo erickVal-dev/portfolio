@@ -28,7 +28,7 @@ export const suprom: Project = {
       { label: "Stack", value: "React, ASP.NET Core and SQL Server" },
       {
         label: "Code",
-        value: "GitHub",
+        value: "View on GitHub",
         href: "https://github.com/ifdaias/suprom",
       },
     ],
@@ -75,11 +75,11 @@ export const suprom: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "The original plan, for four people, covered the proposal flows and requirements of several degree programs. Mid-project, two members stopped contributing: one left, and we asked the other to leave after he missed the deliverables he had committed to, including the requirements document.",
+            text: "The original plan, for four people, covered the proposal flows and requirements of several degree programs. Mid-project, the team went from four people to two: one member left, and another was removed after his committed deliverables, including the requirements document, didn’t arrive.",
           },
           {
             kind: "paragraph",
-            text: "With half the team and a fixed graduation date, we focused on Computer Science, the program whose path and requirements we knew best, and I took over the missing work. We had to defend the smaller team and scope to the board, and they accepted the changes.",
+            text: "With half the team and a fixed graduation date, we narrowed the scope to Computer Science, and I took over the missing work. We had to defend the smaller team and scope to the board, and they accepted the changes.",
           },
           { kind: "subheading", text: "What we kept" },
           {
@@ -92,10 +92,9 @@ export const suprom: Project = {
               "A chatbot that answers common questions",
             ],
           },
-          { kind: "subheading", text: "What we cut" },
           {
-            kind: "list",
-            items: ["Flows and requirements for other degree programs"],
+            kind: "paragraph",
+            text: "What we cut: the flows and requirements of the other degree programs.",
           },
           {
             kind: "figure",
@@ -103,7 +102,7 @@ export const suprom: Project = {
               kind: "screenshot",
               screenshot: {
                 image: projectRegistration,
-                alt: "SUPROM proposal registration form: the project lead’s name, student code, degree program, WhatsApp, institutional email and semester, with a button to add team members",
+                alt: "SUPROM proposal registration form, empty, with fields for the project lead’s name, student code, degree program, WhatsApp, institutional email and semester, and a button to add team members",
               },
             },
             caption:

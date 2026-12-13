@@ -44,12 +44,19 @@ than a template.
   contents on wide screens, the five parts, then a link to the next project.
 - `not-found`, `sitemap.xml`, `robots.txt`, an "EV" tab icon and a static
   1200×630 link-preview image shared by every page.
+- The preview image (`src/app/opengraph-image.png`) and its alt text repeat
+  the headline, the domain and the project names. Regenerate both when any of
+  those change.
+- Unknown project URLs render the 404 page with `noindex` but HTTP status 200:
+  the case study renders inside Suspense (for instant navigation), so the
+  response has started streaming before the slug is checked.
 
 ## Architecture
 
 - Content is typed TypeScript in `content/`, imported through `@content/*`.
   Routes read it and pass it to features as props; features never import
-  content. Content imports types (and `defineProjects`) from features.
+  content (ESLint enforces this). Content imports types from `src/lib` and
+  from features, and `defineProjects` from the projects feature.
 - A case study is a record over the five parts defined once in
   `case-study-sections.ts`, so skipping a part fails the type check. Its body
   is a list of typed blocks rendered by one exhaustive switch.

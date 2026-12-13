@@ -1,2 +1,2 @@
-export { AiPracticesTable } from "./AiPracticesTable";
+export { AiPractices } from "./AiPractices";
 export type { AiPracticesContent } from "./types";

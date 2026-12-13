@@ -1,7 +1,5 @@
-import {
-  SectionHeading,
-  type SectionIntro,
-} from "@/components/ui/SectionHeading";
+import { Section } from "@/components/ui/Section";
+import type { SectionIntro } from "@/lib/section-intro";
 
 import { ProjectBand } from "./ProjectBand";
 import type { Project } from "./types";
@@ -12,17 +10,10 @@ type SelectedWorkProps = {
   projects: readonly Project[];
 };
 
-/** The home page's projects: an introduction, then one band per project. */
+/** The home page's projects: an introduction, then one full-width band per project. */
 export function SelectedWork({ id, intro, projects }: SelectedWorkProps) {
-  const headingId = `${id}-heading`;
-
   return (
-    <section id={id} aria-labelledby={headingId}>
-      <SectionHeading
-        intro={intro}
-        headingId={headingId}
-        className="page-wrap pt-20 pb-8 lg:pt-28 lg:pb-12"
-      />
+    <Section id={id} intro={intro}>
       {projects.map((project, index) => (
         <ProjectBand
           key={project.slug}
@@ -30,6 +21,6 @@ export function SelectedWork({ id, intro, projects }: SelectedWorkProps) {
           mediaSide={index % 2 === 0 ? "start" : "end"}
         />
       ))}
-    </section>
+    </Section>
   );
 }

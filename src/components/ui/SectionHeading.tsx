@@ -1,35 +1,32 @@
 import { joinClassNames } from "@/lib/class-names";
-
-/** The written introduction of a page section. */
-export type SectionIntro = {
-  label: string;
-  title: string;
-  description: string;
-};
+import type { SectionIntro } from "@/lib/section-intro";
 
 type SectionHeadingProps = {
   intro: SectionIntro;
-  /** Id of the heading, for the section's aria-labelledby. */
+  /** Id of the heading, for the surrounding landmark's aria-labelledby. */
   headingId: string;
+  /** h2 inside a page; h1 when the intro is the page's own heading. */
+  level?: "h1" | "h2";
   className?: string;
 };
 
-/** A small label, a large full-width title and a description below it. */
+/** A small label, a large title and a description below it. */
 export function SectionHeading({
   intro,
   headingId,
+  level: Heading = "h2",
   className,
 }: SectionHeadingProps) {
   return (
     <div className={joinClassNames("reveal", className)}>
-      <p className="font-mono text-label text-muted">{intro.label}</p>
-      <h2
+      <p className="eyebrow text-muted">{intro.label}</p>
+      <Heading
         id={headingId}
         className="mt-3 font-display text-section font-bold tracking-display"
       >
         {intro.title}
-      </h2>
-      <p className="mt-4 max-w-[40em] text-lg text-muted">
+      </Heading>
+      <p className="mt-4 max-w-[40em] text-lede text-muted">
         {intro.description}
       </p>
     </div>

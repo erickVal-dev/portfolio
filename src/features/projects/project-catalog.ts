@@ -1,3 +1,5 @@
+import { projectsPath } from "@/lib/navigation";
+
 import type { Project } from "./types";
 
 /** Validates the project list once, when the content loads: slugs become URLs. */
@@ -13,7 +15,7 @@ export function defineProjects(
 }
 
 export function getProjectHref(slug: string): string {
-  return `/projects/${slug}`;
+  return `${projectsPath}/${slug}`;
 }
 
 export function findProject(

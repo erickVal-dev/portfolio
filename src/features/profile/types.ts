@@ -1,4 +1,4 @@
-import type { SectionIntro } from "@/components/ui/SectionHeading";
+import type { SectionIntro } from "@/lib/section-intro";
 import type { ImageAsset } from "@/lib/image-asset";
 
 export type ContactLinks = {

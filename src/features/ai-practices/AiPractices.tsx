@@ -1,29 +1,28 @@
 import { Icon } from "@/components/ui/Icon";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Section } from "@/components/ui/Section";
 
 import type { AiPracticesContent } from "./types";
 
-type AiPracticesTableProps = {
+type AiPracticesProps = {
   id: string;
   content: AiPracticesContent;
 };
 
 /**
  * Practices grouped by "what worked" and "what I watch for": a table on wide
- * screens, stacked rows on narrow ones.
+ * screens, stacked rows on narrow ones. The columns line up with the
+ * experience timeline: the rail, then 34%, then the rest.
  */
-export function AiPracticesTable({ id, content }: AiPracticesTableProps) {
-  const headingId = `${id}-heading`;
-
+export function AiPractices({ id, content }: AiPracticesProps) {
   return (
-    <section id={id} aria-labelledby={headingId} className="py-20 lg:py-28">
+    <Section id={id} intro={content.intro}>
       <div className="page-wrap">
-        <SectionHeading
-          intro={content.intro}
-          headingId={headingId}
-          className="mb-8 lg:mb-12"
-        />
-        <table className="w-full border-collapse reveal max-lg:block">
+        <table className="w-full border-collapse max-lg:block">
+          <colgroup>
+            <col className="w-rail" />
+            <col className="w-[34%]" />
+            <col />
+          </colgroup>
           <thead className="sr-only">
             <tr>
               <th scope="col">Group</th>
@@ -34,7 +33,7 @@ export function AiPracticesTable({ id, content }: AiPracticesTableProps) {
           {content.groups.map((group) => (
             <tbody
               key={group.label}
-              className="border-t-2 border-foreground max-lg:block"
+              className="reveal border-t-2 border-foreground max-lg:block"
             >
               {group.practices.map((practice, index) => (
                 <tr
@@ -45,15 +44,15 @@ export function AiPracticesTable({ id, content }: AiPracticesTableProps) {
                     <th
                       scope="rowgroup"
                       rowSpan={group.practices.length}
-                      className="py-7 pr-6 text-left font-normal max-lg:block max-lg:pt-5.5 max-lg:pb-0 lg:w-52"
+                      className="py-7 text-left font-normal max-lg:block max-lg:pt-5.5 max-lg:pb-0"
                     >
-                      <span className="inline-flex items-center gap-2 font-mono text-label text-muted">
+                      <span className="inline-flex items-center gap-2 eyebrow text-muted">
                         <Icon name={group.icon} className="size-4" />
                         {group.label}
                       </span>
                     </th>
                   )}
-                  <td className="py-7 pr-6 max-lg:block max-lg:pt-4.5 max-lg:pb-2 lg:w-[34%]">
+                  <td className="py-7 max-lg:block max-lg:pt-4.5 max-lg:pb-2 lg:pl-8">
                     <h3 className="flex items-start gap-3 font-display text-xl leading-tight font-bold tracking-display">
                       <Icon
                         name={practice.icon}
@@ -62,7 +61,7 @@ export function AiPracticesTable({ id, content }: AiPracticesTableProps) {
                       {practice.title}
                     </h3>
                   </td>
-                  <td className="py-7 text-muted max-lg:block max-lg:pt-0 max-lg:pb-5">
+                  <td className="max-w-[40em] py-7 text-muted max-lg:block max-lg:pt-0 max-lg:pb-5 lg:pl-8">
                     {practice.description}
                   </td>
                 </tr>
@@ -71,6 +70,6 @@ export function AiPracticesTable({ id, content }: AiPracticesTableProps) {
           ))}
         </table>
       </div>
-    </section>
+    </Section>
   );
 }

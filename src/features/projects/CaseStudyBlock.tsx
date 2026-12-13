@@ -81,11 +81,11 @@ function PhaseList({ phases }: { phases: readonly Phase[] }) {
           >
             <p
               className={joinClassNames(
-                "font-mono text-label",
+                "eyebrow",
                 isDelivered ? "text-accent" : "text-muted",
               )}
             >
-              {isDelivered ? `${phase.name} · Delivered` : phase.name}
+              {phase.name} · {isDelivered ? "Delivered" : "Not started"}
             </p>
             <p className="mt-1.5 font-semibold">{phase.title}</p>
           </li>
@@ -106,12 +106,13 @@ function FlowSteps({
     <figure className="my-7">
       <ol className="grid gap-2 lg:auto-cols-fr lg:grid-flow-col">
         {steps.map((step, index) => (
-          <li
-            key={step}
-            className="flex items-center gap-2 max-lg:flex-col max-lg:items-stretch"
-          >
+          <li key={step} className="flex gap-2 max-lg:flex-col">
             <p className="flex-1 rounded-2xl border border-line bg-surface p-4 text-ui">
-              <span className="mb-1.5 block font-mono text-label text-accent">
+              {/* The list already numbers the steps for screen readers. */}
+              <span
+                aria-hidden="true"
+                className="mb-1.5 block eyebrow text-accent"
+              >
                 {index + 1}
               </span>
               {step}
@@ -119,7 +120,7 @@ function FlowSteps({
             {index < steps.length - 1 && (
               <Icon
                 name="arrow-right"
-                className="size-4 text-muted max-lg:rotate-90 max-lg:self-center"
+                className="size-4 self-center text-muted max-lg:rotate-90"
               />
             )}
           </li>

@@ -16,15 +16,14 @@ export function NextProjectLink({ project }: NextProjectLinkProps) {
   return (
     <Link
       href={getProjectHref(project.slug)}
+      prefetch
       className={joinClassNames(
         "group block py-14 lg:py-18",
         projectThemeBackgrounds[project.theme],
       )}
     >
       <span className="page-wrap block">
-        <span className="block font-mono text-label text-muted">
-          Next project
-        </span>
+        <span className="block eyebrow text-muted">Next project</span>
         <span className="mt-2.5 flex items-center gap-4 font-display text-next font-bold tracking-display">
           {project.name}
           <Icon

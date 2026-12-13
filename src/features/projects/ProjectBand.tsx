@@ -21,7 +21,7 @@ const layoutBySide = {
 
 /** A full-width coloured band presenting one project on the home page. */
 export function ProjectBand({ project, mediaSide }: ProjectBandProps) {
-  const headingId = `${project.slug}-heading`;
+  const headingId = `project-${project.slug}-heading`;
   const layout = layoutBySide[mediaSide];
 
   return (
@@ -41,14 +41,11 @@ export function ProjectBand({ project, mediaSide }: ProjectBandProps) {
         <MediaFrame
           media={project.cover}
           theme={project.theme}
-          sizes="(min-width: 64rem) 660px, calc(100vw - 3rem)"
+          sizes="(min-width: 78rem) 605px, (min-width: 64rem) calc(55vw - 5rem), calc(100vw - 4.25rem)"
           className={layout.media}
         />
         <div>
-          <DividerList
-            items={project.context}
-            className="font-mono text-label text-muted"
-          />
+          <DividerList items={project.context} className="eyebrow text-muted" />
           <h3
             id={headingId}
             className="mt-3 mb-4.5 font-display text-project font-bold tracking-display"
@@ -60,7 +57,11 @@ export function ProjectBand({ project, mediaSide }: ProjectBandProps) {
             items={project.tags}
             className="mb-7.5 text-ui font-semibold text-accent"
           />
-          <ButtonLink href={getProjectHref(project.slug)} icon="arrow-right">
+          <ButtonLink
+            href={getProjectHref(project.slug)}
+            icon="arrow-right"
+            prefetch
+          >
             Read the case study
             <span className="sr-only">: {project.name}</span>
           </ButtonLink>

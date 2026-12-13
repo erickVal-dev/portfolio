@@ -24,10 +24,10 @@ export const diegoPreviene: Project = {
     details: [
       { label: "My role", value: "Discovery, scope, design and build" },
       { label: "Client", value: "Diego Chávez, insurance advisor" },
-      { label: "Status", value: "Phase 1 live, the rest paused" },
+      { label: "Status", value: "Phase 1 live, later phases not started" },
       {
         label: "Live site",
-        value: "Visit",
+        value: "Visit the site",
         href: "https://diegopreviene-web--diegopreviene-web.us-central1.hosted.app/",
       },
     ],
@@ -69,7 +69,7 @@ export const diegoPreviene: Project = {
           { kind: "subheading", text: "Build or buy" },
           {
             kind: "paragraph",
-            text: "A friend had recommended an all-in-one CRM with a monthly subscription. He only needed a small part of it, so I proposed building just that part, with no subscription. For the platform I recommended Firebase, which keeps hosting and the database in one place and is free within its limits, and I set budget alerts so he would never get a surprise bill.",
+            text: "A friend had recommended an all-in-one CRM with a monthly subscription. He only needed a small part of it, so I proposed building just that part, with no subscription. For the platform I recommended Firebase, which keeps hosting and the database in one place and is free within its limits, and I set budget alerts to warn him before any unexpected bill.",
           },
           {
             kind: "figure",
@@ -92,7 +92,7 @@ export const diegoPreviene: Project = {
         ],
       },
       scope: {
-        title: "Four phases, each paid before it started",
+        title: "Four phases, paid one at a time",
         blocks: [
           {
             kind: "phases",
@@ -105,17 +105,17 @@ export const diegoPreviene: Project = {
               {
                 name: "Phase 2",
                 title: "Questionnaire with four tracks and estimates",
-                status: "planned",
+                status: "not-started",
               },
               {
                 name: "Phase 3",
                 title: "Dashboard, lead tracking and metrics",
-                status: "planned",
+                status: "not-started",
               },
               {
                 name: "Phase 4",
                 title: "Call booking, emails and launch",
-                status: "planned",
+                status: "not-started",
               },
             ],
           },
@@ -145,7 +145,7 @@ export const diegoPreviene: Project = {
         ],
       },
       results: {
-        title: "Approved almost without changes, then paused for budget",
+        title: "Live in two weeks, then stopped for budget",
         blocks: [
           {
             kind: "paragraph",

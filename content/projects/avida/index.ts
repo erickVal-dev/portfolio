@@ -27,14 +27,14 @@ export const avida: Project = {
     ],
   },
   caseStudy: {
-    lede: "A fitness and nutrition coaching app, mostly for US clients, with coaches ranging from a handful of clients to thousands. I owned features from request to release, and these three gave clients, coaches and support the context they were missing.",
+    lede: "A fitness and nutrition coaching app, mostly for US clients, with coaches ranging from a handful of clients to thousands. I owned features from request to release; the ones here gave new clients, coaches and the support team context they were missing.",
     details: [
       {
         label: "My role",
         value: "Engineer responsible for features, from request to release",
       },
       { label: "Team", value: "International product and design team" },
-      { label: "Product", value: "Mobile app and internal web dashboard" },
+      { label: "Product", value: "Mobile app and coach web dashboard" },
     ],
     facts: [
       {
@@ -50,7 +50,7 @@ export const avida: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "Our analytics showed that many new clients didn’t explore the app in their first days. That led to low engagement once their subscription started, and to cancellations after the first month.",
+            text: "Our analytics showed that many new clients didn’t explore the app in their first days. The team saw that early drop-off as a risk for engagement once coaching started, and for cancellations after the first month.",
           },
           {
             kind: "paragraph",

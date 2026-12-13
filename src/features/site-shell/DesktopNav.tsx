@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { getSectionHref, siteNavigation, siteSections } from "@/lib/navigation";
+import {
+  getSectionHref,
+  projectsPath,
+  siteNavigation,
+  siteSections,
+} from "@/lib/navigation";
 import { useActiveSection } from "@/lib/use-active-section";
 
 const sectionIds = siteNavigation.map((section) => section.id);
@@ -15,7 +20,9 @@ export function DesktopNav() {
   // Case studies belong to Projects, unless the reader has reached the footer.
   const activeId =
     visibleId ??
-    (pathname.startsWith("/projects/") ? siteSections.work.id : undefined);
+    (pathname.startsWith(`${projectsPath}/`)
+      ? siteSections.work.id
+      : undefined);
 
   return (
     <nav

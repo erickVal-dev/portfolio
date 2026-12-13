@@ -36,10 +36,10 @@ export const experience: ExperienceContent = {
     },
     {
       period: "May 2017 – Oct 2019",
-      role: "Bilingual Customer Service",
+      role: "Bilingual Customer Service Representative",
       organization: "Teleperformance & Beliveo",
       summary:
-        "Sales, retention and billing calls for a major US telecom provider. Top sales performer at Beliveo while working part-time.",
+        "Sales, retention and billing calls for a major US telecom provider. At Beliveo, ranked first in sales in some months while working part-time.",
       customerFacing: true,
     },
     {

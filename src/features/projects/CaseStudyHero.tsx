@@ -34,7 +34,7 @@ export function CaseStudyHero({ project, headingId }: CaseStudyHeroProps) {
         </Link>
         <DividerList
           items={project.context}
-          className="mt-9 font-mono text-label text-muted"
+          className="mt-9 eyebrow text-muted"
         />
         <h1
           id={headingId}
@@ -46,9 +46,7 @@ export function CaseStudyHero({ project, headingId }: CaseStudyHeroProps) {
         <dl className="flex flex-wrap gap-x-9 gap-y-3.5">
           {details.map((detail) => (
             <div key={detail.label} className="flex flex-col gap-1">
-              <dt className="font-mono text-label text-muted">
-                {detail.label}
-              </dt>
+              <dt className="eyebrow text-muted">{detail.label}</dt>
               <dd className="font-semibold">
                 {detail.href ? (
                   <a

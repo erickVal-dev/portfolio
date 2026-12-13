@@ -27,11 +27,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: siteTitle, template: `%s · ${profile.name}` },
   description: profile.description,
-  openGraph: {
-    ...baseOpenGraph,
-    title: siteTitle,
-    description: profile.description,
-  },
+  // og:title and og:description follow each page's title and description.
+  openGraph: baseOpenGraph,
   twitter: { card: "summary_large_image" },
 };
 
@@ -43,7 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} scroll-pt-24 motion-safe:scroll-smooth`}
     >
-      <body className="bg-background font-sans text-body text-foreground antialiased">
+      <body
+        // The footer's "Back to top" link targets the body.
+        id="top"
+        className="bg-background text-body text-foreground antialiased"
+      >
         <a
           href="#main"
           className="fixed top-3 left-3 z-50 -translate-y-20 rounded-full bg-accent px-4 py-2 text-ui font-semibold text-on-accent focus:translate-y-0"

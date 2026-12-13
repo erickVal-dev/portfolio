@@ -107,7 +107,11 @@ type IconProps = {
   className?: string;
 };
 
-/** A decorative line icon. The link or button around it carries the accessible name. */
+/**
+ * A decorative line icon. The link or button around it carries the accessible
+ * name. It is 20px by default; a size class (size-4, size-[0.8em]) overrides
+ * the width and height attributes.
+ */
 export function Icon({ name, className }: IconProps) {
   return (
     <svg
@@ -117,9 +121,10 @@ export function Icon({ name, className }: IconProps) {
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
+      width={20}
+      height={20}
       aria-hidden="true"
-      focusable="false"
-      className={joinClassNames("size-5 shrink-0", className)}
+      className={joinClassNames("shrink-0", className)}
     >
       {iconPaths[name]}
     </svg>

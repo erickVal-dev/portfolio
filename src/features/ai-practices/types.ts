@@ -1,5 +1,5 @@
 import type { IconName } from "@/components/ui/Icon";
-import type { SectionIntro } from "@/components/ui/SectionHeading";
+import type { SectionIntro } from "@/lib/section-intro";
 
 export type AiPractice = {
   icon: IconName;

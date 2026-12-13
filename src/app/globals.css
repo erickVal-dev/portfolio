@@ -14,6 +14,8 @@
 }
 
 @theme {
+  /* Only the colours below exist: Tailwind's default palette is turned off. */
+  --color-*: initial;
   --color-background: #faf7f1;
   --color-surface: #ffffff;
   --color-foreground: #21191c;
@@ -64,6 +66,9 @@
 
   --tracking-display: -0.03em;
 
+  /* Width of the left column that dates, group labels and the case-study contents share. */
+  --spacing-rail: 13.75rem;
+
   --shadow-float: 0 8px 30px rgb(0 0 0 / 0.08);
   --shadow-frame: 0 18px 50px rgb(0 0 0 / 0.12);
   --shadow-phone: 0 12px 28px rgb(0 0 0 / 0.22);
@@ -74,6 +79,13 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
+}
+
+/* Small monospaced label above a title or beside a value. Colour is set separately. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
 }
 
 /* Page content column. */

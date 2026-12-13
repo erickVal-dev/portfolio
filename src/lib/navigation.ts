@@ -19,6 +19,9 @@ export const siteSections = {
 export const siteNavigation: readonly SiteSection[] =
   Object.values(siteSections);
 
+/** Case studies live under this path; the navigation counts them as Projects. */
+export const projectsPath = "/projects";
+
 export function getSectionHref(section: SiteSection): string {
   return section.scope === "home" ? `/#${section.id}` : `#${section.id}`;
 }

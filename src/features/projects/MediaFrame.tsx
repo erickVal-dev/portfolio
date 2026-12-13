@@ -40,23 +40,26 @@ export function MediaFrame({
           alt={media.screenshot.alt}
           sizes={sizes}
           preload={preload}
+          fetchPriority={preload ? "high" : undefined}
           placeholder="blur"
           className="h-auto w-full rounded-2xl"
         />
       ) : (
         <div
           className={joinClassNames(
-            "flex aspect-5/4 max-h-136 w-full items-center justify-center gap-[7%] overflow-hidden rounded-2xl",
+            // Square on phones, so two screens stay readable side by side.
+            "flex aspect-square max-h-136 w-full items-center justify-center gap-[7%] overflow-hidden rounded-2xl sm:aspect-5/4",
             projectThemeBackgrounds[theme],
           )}
         >
           {media.screens.map((screen) => (
             <Image
-              key={screen.alt}
+              key={screen.image.src}
               src={screen.image}
               alt={screen.alt}
               sizes={phoneSizes}
               preload={preload}
+              fetchPriority={preload ? "high" : undefined}
               placeholder="blur"
               className="h-[91%] w-auto rounded-[12%/5.5%] border-4 border-bezel shadow-phone"
             />

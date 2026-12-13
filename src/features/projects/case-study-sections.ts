@@ -12,3 +12,15 @@ export const caseStudySections = [
 ] as const;
 
 export type CaseStudySectionKey = (typeof caseStudySections)[number]["key"];
+
+/**
+ * Anchor of a part of a case study. Ids include the slug because Next.js keeps
+ * recently visited pages in the document (hidden), so two case studies can be
+ * in the DOM at once.
+ */
+export function getCaseStudySectionId(
+  slug: string,
+  key: CaseStudySectionKey,
+): string {
+  return `${slug}-${key}`;
+}

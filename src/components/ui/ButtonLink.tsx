@@ -15,6 +15,8 @@ type ButtonLinkProps = {
   href: string;
   variant?: keyof typeof variantClassNames;
   icon?: IconName;
+  /** For app routes: also prefetch the page's content, not just its shell. */
+  prefetch?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -27,6 +29,7 @@ export function ButtonLink({
   href,
   variant = "solid",
   icon,
+  prefetch,
   className,
   children,
 }: ButtonLinkProps) {
@@ -43,7 +46,7 @@ export function ButtonLink({
   );
 
   return isAppRoute(href) ? (
-    <Link href={href} className={classNames}>
+    <Link href={href} prefetch={prefetch} className={classNames}>
       {content}
     </Link>
   ) : (
@@ -53,7 +56,9 @@ export function ButtonLink({
   );
 }
 
-/** A path on this site that is a page, not a file such as /resume.pdf. */
+/** A path on this site that is a page, not a file such as /resume.pdf#page=2. */
 function isAppRoute(href: string): boolean {
-  return href.startsWith("/") && !/\.[a-z0-9]+$/i.test(href);
+  if (!href.startsWith("/") || href.startsWith("//")) return false;
+  const { pathname } = new URL(href, "https://site.invalid");
+  return !/\.[a-z0-9]+$/i.test(pathname);
 }

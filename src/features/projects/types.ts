@@ -28,7 +28,7 @@ export type ProjectFact = {
 export type Phase = {
   name: string;
   title: string;
-  status: "delivered" | "planned";
+  status: "delivered" | "not-started";
 };
 
 export type ContentBlock =

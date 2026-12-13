@@ -1,4 +1,7 @@
-import { caseStudySections } from "./case-study-sections";
+import {
+  caseStudySections,
+  getCaseStudySectionId,
+} from "./case-study-sections";
 import { CaseStudyBlock } from "./CaseStudyBlock";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyToc } from "./CaseStudyToc";
@@ -11,11 +14,10 @@ type CaseStudyProps = {
   nextProject?: Project;
 };
 
-const headingId = "case-study-heading";
-
 /** A project's case study page: header, cover, key facts and the five parts. */
 export function CaseStudy({ project, nextProject }: CaseStudyProps) {
-  const { caseStudy } = project;
+  const { slug, caseStudy } = project;
+  const headingId = `${slug}-case-study-heading`;
 
   return (
     <>
@@ -30,21 +32,22 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
             className="-mt-8 lg:-mt-12"
           />
           <FactList facts={caseStudy.facts} />
-          <div className="grid gap-6 pt-12 pb-20 lg:grid-cols-[13.75rem_1fr] lg:gap-18 lg:pt-20 lg:pb-28">
-            <CaseStudyToc />
+          <div className="grid gap-6 pt-12 pb-20 lg:grid-cols-[var(--spacing-rail)_1fr] lg:gap-18 lg:pt-20 lg:pb-28">
+            <CaseStudyToc slug={slug} />
             <div className="max-w-175">
               {caseStudySections.map(({ key, label }) => {
                 const section = caseStudy.sections[key];
+                const sectionId = getCaseStudySectionId(slug, key);
                 return (
                   <section
                     key={key}
-                    id={key}
-                    aria-labelledby={`${key}-heading`}
+                    id={sectionId}
+                    aria-labelledby={`${sectionId}-heading`}
                     className="reveal pb-16 last:pb-0 lg:pb-18"
                   >
-                    <p className="font-mono text-label text-muted">{label}</p>
+                    <p className="eyebrow text-muted">{label}</p>
                     <h2
-                      id={`${key}-heading`}
+                      id={`${sectionId}-heading`}
                       className="mt-2.5 mb-5 font-display text-case-section font-bold tracking-display"
                     >
                       {section.title}
@@ -68,20 +71,21 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
   );
 }
 
+/** Each fact reads value first: "~2 weeks", then "from the first call to a live site". */
 function FactList({ facts }: { facts: readonly ProjectFact[] }) {
   return (
-    <dl className="mt-12 grid reveal border-y border-line lg:mt-16 lg:grid-cols-3">
+    <ul className="mt-12 grid reveal border-y border-line lg:mt-16 lg:grid-cols-3">
       {facts.map((fact) => (
-        <div
+        <li
           key={fact.label}
-          className="flex flex-col-reverse py-6.5 not-first:border-t not-first:border-line lg:px-6 lg:not-first:border-t-0 lg:not-first:border-l lg:first:pl-0"
+          className="py-6.5 not-first:border-t not-first:border-line lg:px-6 lg:not-first:border-t-0 lg:not-first:border-l lg:first:pl-0"
         >
-          <dt className="text-ui text-muted">{fact.label}</dt>
-          <dd className="font-display text-stat font-bold tracking-display text-accent">
+          <p className="font-display text-stat font-bold tracking-display text-accent">
             {fact.value}
-          </dd>
-        </div>
+          </p>
+          <p className="text-ui text-muted">{fact.label}</p>
+        </li>
       ))}
-    </dl>
+    </ul>
   );
 }

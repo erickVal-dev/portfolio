@@ -4,7 +4,7 @@ type DividerListProps = {
   items: readonly string[];
   /**
    * "start": left-aligned. A divider never starts a line, even when the list wraps.
-   * "center": centred. Too narrow for one line, the items stack without dividers.
+   * "center": centred. Narrower than 20rem, the items stack without dividers.
    */
   align?: "start" | "center";
   /** Typography and colour. Dividers take the text colour. */
@@ -22,8 +22,8 @@ const alignClassNames = {
     item: "ml-(--gap) pl-[calc(var(--gap)+var(--rule))]",
   },
   center: {
-    list: "justify-center text-center @max-xs:flex-col @max-xs:[&>li]:before:hidden",
-    item: "not-first:ml-(--gap) not-first:pl-[calc(var(--gap)+var(--rule))] first:before:hidden @max-xs:m-0! @max-xs:p-0!",
+    list: "flex-col text-center @xs:flex-row @xs:justify-center",
+    item: "before:hidden @xs:not-first:ml-(--gap) @xs:not-first:pl-[calc(var(--gap)+var(--rule))] @xs:not-first:before:block",
   },
 } as const;
 
