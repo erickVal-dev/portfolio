@@ -4,6 +4,8 @@ import { Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
 import { profile } from "@content/profile";
 import { SiteFooter, SiteHeader } from "@/features/site-shell";
 
+import { baseOpenGraph } from "./site-metadata";
+
 import "./globals.css";
 
 const displayFont = Funnel_Display({
@@ -26,11 +28,10 @@ export const metadata: Metadata = {
   title: { default: siteTitle, template: `%s · ${profile.name}` },
   description: profile.description,
   openGraph: {
-    type: "website",
-    siteName: profile.name,
+    ...baseOpenGraph,
     title: siteTitle,
     description: profile.description,
-    locale: "en_US",
+    url: "/",
   },
   twitter: { card: "summary_large_image" },
 };
