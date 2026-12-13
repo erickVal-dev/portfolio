@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Placeholder values until the visual design stage.
+ * Components use the generated utilities (bg-background, text-foreground,
+ * font-sans) instead of raw colour or font values.
+ */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #171717;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
