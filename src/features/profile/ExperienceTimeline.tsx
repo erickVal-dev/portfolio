@@ -15,11 +15,11 @@ type ExperienceTimelineProps = {
 export function ExperienceTimeline({ id, content }: ExperienceTimelineProps) {
   return (
     <Section id={id} intro={content.intro}>
-      <ol className="page-wrap border-t border-line">
+      <ol className="page-wrap border-t border-accent">
         {content.entries.map((entry) => (
           <li
             key={`${entry.organization} ${entry.period}`}
-            className="grid reveal gap-1.5 border-b border-line py-6.5 lg:grid-cols-[var(--spacing-rail)_var(--spacing-title-column)_1fr] lg:items-baseline lg:gap-0"
+            className="grid reveal gap-1.5 border-b border-accent py-6.5 lg:grid-cols-[var(--spacing-rail)_var(--spacing-title-column)_1fr] lg:items-baseline lg:gap-0"
           >
             <div className="lg:pl-gutter">
               <h3 className="font-display text-xl leading-tight font-bold tracking-display">
