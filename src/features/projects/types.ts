@@ -1,6 +1,6 @@
 import type { ImageAsset } from "@/lib/image-asset";
 
-/** Each project's colour, used for its band, case-study header and phone stage. */
+/** Each project's colour, used for its band, case-study header and next-project link. */
 export type ProjectTheme = "butter" | "sage" | "sky";
 
 /** A wide screenshot, or one or two phone screens side by side. */

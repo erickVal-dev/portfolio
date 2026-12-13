@@ -2,19 +2,17 @@ import { Icon } from "@/components/ui/Icon";
 import { joinClassNames } from "@/lib/class-names";
 
 import { MediaFrame } from "./MediaFrame";
-import type { ContentBlock, Phase, ProjectTheme } from "./types";
+import type { ContentBlock, Phase } from "./types";
 
 type CaseStudyBlockProps = {
   block: ContentBlock;
-  /** Colours phone stages in figures. */
-  theme: ProjectTheme;
 };
 
 /**
  * Renders one block of case-study content. The switch is exhaustive: a new
  * kind of block fails the type check until it is rendered here.
  */
-export function CaseStudyBlock({ block, theme }: CaseStudyBlockProps) {
+export function CaseStudyBlock({ block }: CaseStudyBlockProps) {
   switch (block.kind) {
     case "paragraph":
       return <p className="mb-4.5 text-lg">{block.text}</p>;
@@ -53,7 +51,6 @@ export function CaseStudyBlock({ block, theme }: CaseStudyBlockProps) {
         <figure className="my-7">
           <MediaFrame
             media={block.media}
-            theme={theme}
             sizes="(min-width: 64rem) 700px, calc(100vw - 3rem)"
           />
           <figcaption className="mt-2.5 text-sm text-muted">

@@ -40,7 +40,6 @@ export function ProjectBand({ project, mediaSide }: ProjectBandProps) {
       >
         <MediaFrame
           media={project.cover}
-          theme={project.theme}
           sizes="(min-width: 78rem) 605px, (min-width: 64rem) calc(55vw - 5rem), calc(100vw - 4.25rem)"
           className={layout.media}
         />

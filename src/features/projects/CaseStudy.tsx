@@ -29,9 +29,9 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
         <div className="page-wrap">
           <MediaFrame
             media={project.cover}
-            theme={project.theme}
             sizes="(min-width: 75rem) 1200px, calc(100vw - 3rem)"
             preload
+            spread
             className="-mt-8 lg:-mt-12"
           />
           <FactList facts={caseStudy.facts} />
@@ -52,11 +52,7 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
                     headingId={`${section.id}-heading`}
                   />
                   {section.blocks.map((block, index) => (
-                    <CaseStudyBlock
-                      key={index}
-                      block={block}
-                      theme={project.theme}
-                    />
+                    <CaseStudyBlock key={index} block={block} />
                   ))}
                 </section>
               ))}

@@ -28,7 +28,9 @@ than a template.
 - Fonts: Funnel Display for headings, Funnel Sans for text, Geist Mono for
   small labels.
 - Each project has a pastel colour (butter, sage, sky) used for its home-page
-  band, its case-study header and its phone stage.
+  band, its case-study header and its next-project link.
+- Images sit directly on the page with rounded corners and a soft shadow:
+  screenshots full width, phone screens side by side.
 - Short metadata lists (location and languages, project context, tags) are
   separated by vertical dividers that hide at the start of each line.
 - Hero: photo beside the headline on wide screens; on phones, location and
