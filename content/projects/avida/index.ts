@@ -53,15 +53,15 @@ export const avida: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "New clients didn’t explore the app in their first days. Coaches and their assistants had no single view of what a client had done. The support team looked up client details by hand for every ticket.",
+            text: "Many new clients didn’t explore the app in their first days. Coaches and their assistants had no single place to see what a client had done. And on support, every ticket started with someone looking up the client by hand.",
           },
           {
             kind: "callout",
-            text: "The thread through all of them: show each person what they need at that moment, without making them ask or search for it.",
+            text: "Each feature below puts what people need in front of them when they need it, so nobody has to ask or search.",
           },
           {
             kind: "paragraph",
-            text: "Requests came from the product team and the CEO, first as Slack messages and later as full product requirement documents. As the engineer responsible, I refined each one, wrote the technical design, recorded the decisions and kept the feature’s status up to date in Notion.",
+            text: "Requests came from the product team and the CEO, first as Slack messages and later as full product requirement documents. For each one, I refined the request, wrote the technical design, recorded the decisions and kept its status up to date in Notion.",
           },
         ],
       },
@@ -79,7 +79,7 @@ export const avida: Project = {
           { kind: "subheading", text: "What I built" },
           {
             kind: "paragraph",
-            text: "Clients often opened the app before coaching started. The first-steps checklist shows what’s done and what comes next and each step opens the screen where it gets done. Steps that need a coach stay locked until coaching begins, so nobody hits a dead end.",
+            text: "Clients often opened the app before coaching started. The first-steps checklist shows what’s done and what comes next. Each step opens the screen where it gets done. Steps that need a coach stay locked until coaching begins, so nobody hits a dead end.",
           },
           { kind: "subheading", text: "The result" },
           {
@@ -91,7 +91,7 @@ export const avida: Project = {
       {
         key: "month-one-recap",
         label: "Month-one recap",
-        title: "Showing clients what their first month achieved",
+        title: "Showing clients what they achieved in month one",
         heading: "label",
         blocks: [
           { kind: "subheading", text: "The problem" },
@@ -125,7 +125,7 @@ export const avida: Project = {
           { kind: "subheading", text: "What I built" },
           {
             kind: "paragraph",
-            text: "Before designing the coach view, I listed every type of event a client produces, from onboarding and subscription changes to workouts, check-ins, habits and meals. I chose the ones useful to coaches and support, grouped them into eight categories and designed how to store them.",
+            text: "Before designing the coach view, I listed every type of event a client produces, such as onboarding, subscription changes, workouts, check-ins, habits and meals. I kept the ones useful to coaches and support, grouped them into eight categories and designed how to store them.",
           },
           {
             kind: "figure",
@@ -141,7 +141,7 @@ export const avida: Project = {
           },
           {
             kind: "paragraph",
-            text: "The product team also asked to copy every chat message into the same collection, so an AI could read a client’s whole history in one place. I pushed back: it would duplicate our largest collection and messages could already be fetched from the chat collection when needed. A teammate’s work pulling key client facts out of the messages was the better source and the team agreed.",
+            text: "The product team also wanted every chat message copied into User History, so an AI could read a client’s whole history in one place. I pushed back because it would have duplicated our largest collection. We could already fetch messages from the chat collection when we needed them. A teammate was also building a way to pull the important facts about each client out of the messages, which was the better source. The team agreed.",
           },
           { kind: "subheading", text: "The result" },
           {
@@ -180,7 +180,7 @@ export const avida: Project = {
           { kind: "subheading", text: "The result" },
           {
             kind: "paragraph",
-            text: "Support stopped switching tabs and copying client details by hand, because the details now arrived on each ticket.",
+            text: "Support stopped switching tabs and copying client details by hand, because each ticket now arrived with them.",
           },
         ],
       },

@@ -11,9 +11,9 @@ export const profile: Profile = {
     emphasis: "moving into product management.",
   },
   intro:
-    "I’ve spent more than three years shipping web and mobile products and two years before that on the phone with customers. The part I enjoy most happens before the code, when I work out what people actually need and the simplest way to get them there.",
+    "I’ve spent more than three years shipping web and mobile products. Before that, I spent two years on the phone with customers. The part I enjoy most happens before the code, when I work out what people actually need and the simplest way to get them there.",
   description:
-    "Software engineer moving into product management. Case studies on discovery, scoping and delivery, from a client website to a live coaching app.",
+    "Software engineer moving into product management. Case studies on discovery, scoping and delivery: a client website, a coaching app and a university platform.",
   siteUrl: "https://erickvaldivia.com",
   photo: {
     image: photo,

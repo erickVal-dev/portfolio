@@ -5,7 +5,7 @@ export const experience: ExperienceContent = {
     label: "Experience",
     title: "Engineering, with customers first.",
     description:
-      "Before engineering I spent two years on sales and support calls in English and it still shapes how I listen to users.",
+      "Before engineering, I spent two years on sales and support calls in English. It still shapes how I listen to users.",
   },
   entries: [
     {

@@ -59,7 +59,7 @@ export const diegoPreviene: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "We started with a call where he walked me through his goals and showed me sites from other advisors, their questionnaires and a PDF with his own draft questions. I also checked what he already had, like his old site, his hosting and any client data and he shared his brand kit.",
+            text: "We started with a call where he walked me through his goals and showed me sites from other advisors, their questionnaires and a PDF with his own draft questions. I also checked what he already had, like his old site, his hosting and any client data. He shared his brand kit too.",
           },
           {
             kind: "paragraph",
@@ -68,7 +68,7 @@ export const diegoPreviene: Project = {
           { kind: "subheading", text: "Build or buy" },
           {
             kind: "paragraph",
-            text: "A friend had recommended an all-in-one CRM with a monthly subscription. He only needed a small part of it, so I proposed building just that part, with no subscription. For the platform I recommended Firebase, which keeps hosting and the database in one place and is free within its limits and I set budget alerts to warn him before any unexpected bill.",
+            text: "A friend had recommended an all-in-one CRM with a monthly subscription. He only needed a small part of it, so I proposed building just that part, with no subscription. For the platform I recommended Firebase, which keeps hosting and the database in one place and is free within its limits. I also set budget alerts to warn him before any unexpected bill.",
           },
           {
             kind: "figure",
@@ -152,7 +152,7 @@ export const diegoPreviene: Project = {
           },
           {
             kind: "paragraph",
-            text: "After launch he asked for time to save for the next phase, then told me he had no budget to continue. I offered a smaller quote for the remaining scope and it still didn’t fit.",
+            text: "After launch he asked for time to save for the next phase, then told me he had no budget to continue. I offered a smaller quote for the remaining scope, but it still didn’t fit.",
           },
         ],
       },

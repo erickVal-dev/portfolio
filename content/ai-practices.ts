@@ -15,7 +15,7 @@ export const aiPractices: AiPracticesContent = {
           icon: "repeat",
           title: "Turning repeated work into a team tool",
           description:
-            "While leading the migration of our server functions off a deprecated Node version, I turned my own agent sessions into a reusable skill after the first 50 of about 200. I shared it with the team and the remaining 150 or so were all migrated with it.",
+            "While leading the migration of our server functions off a deprecated Node version, I turned my own agent sessions into a reusable skill after the first 50 of about 200. I shared it with the team. The remaining 150 or so were all migrated with it.",
         },
         {
           icon: "sparkles",
@@ -39,7 +39,7 @@ export const aiPractices: AiPracticesContent = {
           icon: "compass",
           title: "Knowing where it belongs",
           description:
-            "When the product team wanted every chat message copied into one place for an AI to read, I pushed back. Pulling key client facts out of the messages, which a teammate was building, was more useful than duplicating our largest collection.",
+            "When the product team wanted every chat message copied into one place for an AI to read, I pushed back. A teammate was building a way to pull the important facts about each client out of the messages. That was more useful than duplicating our largest collection.",
         },
       ],
     },
