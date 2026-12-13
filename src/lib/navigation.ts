@@ -22,6 +22,13 @@ export const siteNavigation: readonly SiteSection[] =
 /** Case studies live under this path; the navigation counts them as Projects. */
 export const projectsPath = "/projects";
 
+/** Link to a section from the page that renders it. */
+export function getSectionAnchor(section: SiteSection): string {
+  return `#${section.id}`;
+}
+
+/** Link to a section from any page. */
 export function getSectionHref(section: SiteSection): string {
-  return section.scope === "home" ? `/#${section.id}` : `#${section.id}`;
+  const anchor = getSectionAnchor(section);
+  return section.scope === "home" ? `/${anchor}` : anchor;
 }

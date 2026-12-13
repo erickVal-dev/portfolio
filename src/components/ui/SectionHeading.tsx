@@ -3,8 +3,8 @@ import type { SectionIntro } from "@/lib/section-intro";
 
 type SectionHeadingProps = {
   intro: SectionIntro;
-  /** Id of the heading, for the surrounding landmark's aria-labelledby. */
-  headingId: string;
+  /** Id of the heading, when a landmark names itself after it (aria-labelledby). */
+  headingId?: string;
   /** h2 inside a page; h1 when the intro is the page's own heading. */
   level?: "h1" | "h2";
   className?: string;

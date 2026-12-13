@@ -1,7 +1,4 @@
-import {
-  caseStudySections,
-  getCaseStudySectionId,
-} from "./case-study-sections";
+import { caseStudyParts, getCaseStudyPartId } from "./case-study-parts";
 import { CaseStudyBlock } from "./CaseStudyBlock";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyToc } from "./CaseStudyToc";
@@ -35,9 +32,9 @@ export function CaseStudy({ project, nextProject }: CaseStudyProps) {
           <div className="grid gap-6 pt-12 pb-20 lg:grid-cols-[var(--spacing-rail)_1fr] lg:gap-18 lg:pt-20 lg:pb-28">
             <CaseStudyToc slug={slug} />
             <div className="max-w-175">
-              {caseStudySections.map(({ key, label }) => {
+              {caseStudyParts.map(({ key, label }) => {
                 const section = caseStudy.sections[key];
-                const sectionId = getCaseStudySectionId(slug, key);
+                const sectionId = getCaseStudyPartId(slug, key);
                 return (
                   <section
                     key={key}

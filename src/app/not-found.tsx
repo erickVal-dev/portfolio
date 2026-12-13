@@ -11,7 +11,6 @@ export default function NotFound() {
     <div className="page-wrap pt-32 pb-24 lg:pt-44 lg:pb-32">
       <SectionHeading
         level="h1"
-        headingId="not-found-heading"
         intro={{
           label: "404",
           title: "This page doesn’t exist.",

@@ -1,8 +1,3 @@
 export { ExperienceTimeline } from "./ExperienceTimeline";
 export { Hero } from "./Hero";
-export type {
-  ContactLinks,
-  ExperienceContent,
-  ExperienceEntry,
-  Profile,
-} from "./types";
+export type { ContactDetails, ExperienceContent, Profile } from "./types";

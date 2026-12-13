@@ -1,5 +1,5 @@
 import type { IconName } from "@/components/ui/Icon";
-import type { ContactLinks } from "@/features/profile";
+import type { ContactDetails } from "@/features/profile";
 
 export type ContactLink = {
   href: string;
@@ -8,7 +8,7 @@ export type ContactLink = {
 };
 
 /** The header, menu and footer show these links in different ways; this is their one definition. */
-export function getContactLinks(contact: ContactLinks) {
+export function getContactLinks(contact: ContactDetails) {
   return {
     linkedin: {
       href: contact.linkedinUrl,

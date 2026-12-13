@@ -1,5 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
-import type { ContactLinks } from "@/features/profile";
+import type { ContactDetails } from "@/features/profile";
 import { siteSections } from "@/lib/navigation";
 
 import { getContactLinks } from "./contact-links";
@@ -7,7 +7,7 @@ import { getContactLinks } from "./contact-links";
 type SiteFooterProps = {
   name: string;
   location: string;
-  contact: ContactLinks;
+  contact: ContactDetails;
 };
 
 const headingId = "contact-heading";

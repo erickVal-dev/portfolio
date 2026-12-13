@@ -4,12 +4,15 @@ import { useEffect, useState } from "react";
 /** A thin band just below the middle of the viewport: the reader's eye line. */
 const READING_LINE = "-45% 0px -54% 0px";
 
+type Position = "below" | "reading" | "above";
+
 /**
- * Returns the id of the section the reader is looking at: the first one under
- * the reading line, or the last one once the page is scrolled to the end (a
- * short last section may never reach the line). Undefined when neither applies.
- * Pass a stable array (a module constant or a memoised value), since a new
- * array re-subscribes on every render.
+ * Returns the id of the section the reader is in: the last one whose top has
+ * reached the reading line, so the space between sections keeps the previous
+ * one active. Once the page is scrolled to the end, the last section counts
+ * if it is on screen (a short last section may never reach the line).
+ * Undefined before the first section. Pass a stable array (a module constant
+ * or a memoised value), since a new array re-subscribes on every render.
  */
 export function useActiveSection(
   sectionIds: readonly string[],
@@ -20,7 +23,7 @@ export function useActiveSection(
   const pathname = usePathname();
 
   useEffect(() => {
-    const visibleIds = new Set<string>();
+    const positions = new Map<string, Position>();
     const lastId = sectionIds.at(-1);
     const lastSection = lastId ? document.getElementById(lastId) : null;
 
@@ -35,15 +38,17 @@ export function useActiveSection(
       setActiveId(
         isAtEnd && isLastSectionOnScreen()
           ? lastId
-          : sectionIds.find((id) => visibleIds.has(id)),
+          : sectionIds.findLast((id) => {
+              const position = positions.get(id);
+              return position === "reading" || position === "above";
+            }),
       );
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) visibleIds.add(entry.target.id);
-          else visibleIds.delete(entry.target.id);
+          positions.set(entry.target.id, getPosition(entry));
         }
         update();
       },
@@ -63,4 +68,14 @@ export function useActiveSection(
   }, [sectionIds, pathname]);
 
   return activeId;
+}
+
+/** Where a section is relative to the reading line. */
+function getPosition(entry: IntersectionObserverEntry): Position {
+  const { height, bottom } = entry.boundingClientRect;
+  // A zero-height section belongs to a page Next.js keeps hidden.
+  if (height === 0) return "below";
+  if (entry.isIntersecting) return "reading";
+  const lineTop = entry.rootBounds?.top ?? window.innerHeight * 0.45;
+  return bottom <= lineTop ? "above" : "below";
 }

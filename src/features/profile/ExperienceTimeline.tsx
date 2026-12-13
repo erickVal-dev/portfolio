@@ -19,9 +19,9 @@ export function ExperienceTimeline({ id, content }: ExperienceTimelineProps) {
         {content.entries.map((entry) => (
           <li
             key={`${entry.organization} ${entry.period}`}
-            className="grid reveal gap-1.5 border-b border-line py-6.5 lg:grid-cols-[var(--spacing-rail)_34%_1fr] lg:items-baseline lg:gap-0"
+            className="grid reveal gap-1.5 border-b border-line py-6.5 lg:grid-cols-[var(--spacing-rail)_var(--spacing-title-column)_1fr] lg:items-baseline lg:gap-0"
           >
-            <div className="lg:pl-8">
+            <div className="lg:pl-gutter">
               <h3 className="font-display text-xl leading-tight font-bold tracking-display">
                 {entry.role}
               </h3>
@@ -33,7 +33,9 @@ export function ExperienceTimeline({ id, content }: ExperienceTimelineProps) {
                 <p className="mt-1 eyebrow text-accent">Customer-facing</p>
               )}
             </div>
-            <p className="max-w-[40em] text-muted lg:pl-8">{entry.summary}</p>
+            <p className="max-w-[40em] text-muted lg:pl-gutter">
+              {entry.summary}
+            </p>
           </li>
         ))}
       </ol>

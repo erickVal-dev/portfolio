@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
-import type { ContactLinks } from "@/features/profile";
+import type { ContactDetails } from "@/features/profile";
 
 import { type ContactLink, getContactLinks } from "./contact-links";
 import { DesktopNav } from "./DesktopNav";
@@ -10,7 +10,7 @@ import { MobileMenu } from "./MobileMenu";
 
 type SiteHeaderProps = {
   name: string;
-  contact: ContactLinks;
+  contact: ContactDetails;
 };
 
 /** Floating pill header: name, section links, contact links and résumé. */

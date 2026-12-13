@@ -9,7 +9,7 @@ import { ExperienceTimeline, Hero } from "@/features/profile";
 import { SelectedWork } from "@/features/projects";
 import { siteSections } from "@/lib/navigation";
 
-import { baseOpenGraph } from "./site-metadata";
+import { baseOpenGraph } from "@/app/site-metadata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

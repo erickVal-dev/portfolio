@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { DividerList } from "@/components/ui/DividerList";
-import { getSectionHref, siteSections } from "@/lib/navigation";
+import { getSectionAnchor, siteSections } from "@/lib/navigation";
 
 import type { Profile } from "./types";
 
@@ -59,7 +59,7 @@ export function Hero({ profile }: HeroProps) {
           </h1>
           <p className="mt-6 max-w-[34em] text-lede text-muted">{intro}</p>
           <ButtonLink
-            href={getSectionHref(siteSections.work)}
+            href={getSectionAnchor(siteSections.work)}
             variant="underline"
             icon="arrow-down"
             className="mt-8"

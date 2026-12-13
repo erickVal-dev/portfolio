@@ -4,7 +4,7 @@ import { Funnel_Display, Funnel_Sans, Geist_Mono } from "next/font/google";
 import { profile } from "@content/profile";
 import { SiteFooter, SiteHeader } from "@/features/site-shell";
 
-import { baseOpenGraph } from "./site-metadata";
+import { baseOpenGraph } from "@/app/site-metadata";
 
 import "./globals.css";
 

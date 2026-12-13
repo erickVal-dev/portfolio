@@ -1,7 +1,7 @@
 import type { SectionIntro } from "@/lib/section-intro";
 import type { ImageAsset } from "@/lib/image-asset";
 
-export type ContactLinks = {
+export type ContactDetails = {
   email: string;
   linkedinUrl: string;
   /** Path of the résumé PDF in public/. */
@@ -19,7 +19,7 @@ export type Profile = {
   description: string;
   siteUrl: string;
   photo: ImageAsset;
-  contact: ContactLinks;
+  contact: ContactDetails;
 };
 
 export type ExperienceEntry = {

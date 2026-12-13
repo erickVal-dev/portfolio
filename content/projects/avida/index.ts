@@ -38,8 +38,8 @@ export const avida: Project = {
     ],
     facts: [
       {
-        value: "9 in 10",
-        label: "new users used the first steps in their first days",
+        value: "~9 in 10",
+        label: "new users interacted with the first steps in their first days",
       },
       { value: "8", label: "activity categories in a client’s history" },
       { value: "3", label: "groups served: clients, coaches and support" },

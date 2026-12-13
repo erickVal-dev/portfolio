@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Icon } from "@/components/ui/Icon";
-import { getSectionHref, siteNavigation } from "@/lib/navigation";
+import { siteNavigation } from "@/lib/navigation";
 
 import type { ContactLink } from "./contact-links";
+import { SectionLink } from "./SectionLink";
 
 type MobileMenuProps = {
   resume: ContactLink;
@@ -70,14 +70,14 @@ export function MobileMenu({ resume }: MobileMenuProps) {
         className="absolute inset-x-0 top-full mt-2 grid max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-foreground/7 bg-surface/95 px-5 pt-2 pb-3 shadow-float backdrop-blur-md"
       >
         {siteNavigation.map((section) => (
-          <Link
+          <SectionLink
             key={section.id}
-            href={getSectionHref(section)}
+            section={section}
             onClick={close}
             className={linkClassName}
           >
             {section.label}
-          </Link>
+          </SectionLink>
         ))}
         <a href={resume.href} onClick={close} className={linkClassName}>
           {resume.label}

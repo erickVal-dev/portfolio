@@ -1,6 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { projects } from "@content/projects";
 import {
@@ -39,23 +38,19 @@ export async function generateMetadata(
   };
 }
 
-type ProjectParams = PageProps<"/projects/[slug]">["params"];
-
 /**
- * The whole page depends on the slug, so it renders inside Suspense: links
- * share one prefetched shell, and links with prefetch={true} also load the
- * prerendered case study before the click. Unknown slugs still render the
- * not-found page (status 200 with noindex, since streaming has started).
+ * Every part of this page depends on the slug, so there is no shared shell to
+ * show instantly: navigation waits for the prerendered page (links to it
+ * prefetch it). Rendering it without a Suspense boundary keeps the case study
+ * in the initial HTML. Unknown slugs are rendered on request and show the
+ * not-found page with noindex, but with status 200: the layout has already
+ * streamed by the time the slug is checked.
  */
-export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  return (
-    <Suspense fallback={<div className="min-h-dvh" />}>
-      <ProjectCaseStudy params={params} />
-    </Suspense>
-  );
-}
+export const instant = false;
 
-async function ProjectCaseStudy({ params }: { params: ProjectParams }) {
+export default async function ProjectPage({
+  params,
+}: PageProps<"/projects/[slug]">) {
   const project = findProject(projects, (await params).slug);
   if (!project) notFound();
 

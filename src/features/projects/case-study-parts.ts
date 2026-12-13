@@ -3,7 +3,7 @@
  * section labels and the CaseStudy type all come from this list, so a case
  * study that skips a part fails the type check.
  */
-export const caseStudySections = [
+export const caseStudyParts = [
   { key: "problem", label: "Problem & framing" },
   { key: "discovery", label: "Discovery" },
   { key: "scope", label: "Scope & trade-offs" },
@@ -11,16 +11,16 @@ export const caseStudySections = [
   { key: "lessons", label: "What I’d do differently" },
 ] as const;
 
-export type CaseStudySectionKey = (typeof caseStudySections)[number]["key"];
+export type CaseStudyPartKey = (typeof caseStudyParts)[number]["key"];
 
 /**
  * Anchor of a part of a case study. Ids include the slug because Next.js keeps
  * recently visited pages in the document (hidden), so two case studies can be
  * in the DOM at once.
  */
-export function getCaseStudySectionId(
+export function getCaseStudyPartId(
   slug: string,
-  key: CaseStudySectionKey,
+  key: CaseStudyPartKey,
 ): string {
   return `${slug}-${key}`;
 }

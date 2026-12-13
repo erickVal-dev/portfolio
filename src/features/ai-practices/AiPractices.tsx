@@ -10,8 +10,8 @@ type AiPracticesProps = {
 
 /**
  * Practices grouped by "what worked" and "what I watch for": a table on wide
- * screens, stacked rows on narrow ones. The columns line up with the
- * experience timeline: the rail, then 34%, then the rest.
+ * screens, stacked rows on narrow ones. Its columns are the ones the
+ * experience timeline uses (the rail, title column and gutter tokens).
  */
 export function AiPractices({ id, content }: AiPracticesProps) {
   return (
@@ -20,7 +20,7 @@ export function AiPractices({ id, content }: AiPracticesProps) {
         <table className="w-full border-collapse max-lg:block">
           <colgroup>
             <col className="w-rail" />
-            <col className="w-[34%]" />
+            <col className="w-title-column" />
             <col />
           </colgroup>
           <thead className="sr-only">
@@ -52,7 +52,7 @@ export function AiPractices({ id, content }: AiPracticesProps) {
                       </span>
                     </th>
                   )}
-                  <td className="py-7 max-lg:block max-lg:pt-4.5 max-lg:pb-2 lg:pl-8">
+                  <td className="py-7 max-lg:block max-lg:pt-4.5 max-lg:pb-2 lg:pl-gutter">
                     <h3 className="flex items-start gap-3 font-display text-xl leading-tight font-bold tracking-display">
                       <Icon
                         name={practice.icon}
@@ -61,7 +61,7 @@ export function AiPractices({ id, content }: AiPracticesProps) {
                       {practice.title}
                     </h3>
                   </td>
-                  <td className="max-w-[40em] py-7 text-muted max-lg:block max-lg:pt-0 max-lg:pb-5 lg:pl-8">
+                  <td className="max-w-[40em] py-7 text-muted max-lg:block max-lg:pt-0 max-lg:pb-5 lg:pl-gutter">
                     {practice.description}
                   </td>
                 </tr>

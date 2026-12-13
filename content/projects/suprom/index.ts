@@ -75,7 +75,7 @@ export const suprom: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "The original plan, for four people, covered the proposal flows and requirements of several degree programs. Mid-project, the team went from four people to two: one member left, and another was removed after his committed deliverables, including the requirements document, didn’t arrive.",
+            text: "The original plan, for four people, covered the proposal flows and requirements of several degree programs. Mid-project, the team went from four people to two: one member left, and another stopped delivering, including the requirements document, and was taken off the project.",
           },
           {
             kind: "paragraph",

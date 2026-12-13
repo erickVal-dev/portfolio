@@ -66,8 +66,14 @@
 
   --tracking-display: -0.03em;
 
-  /* Width of the left column that dates, group labels and the case-study contents share. */
+  /*
+   * Columns shared by the AI practices table and the experience timeline:
+   * rail | title column | the rest, with a gutter before each column after the
+   * rail. The rail also holds the case-study contents.
+   */
   --spacing-rail: 13.75rem;
+  --spacing-title-column: 34%;
+  --spacing-gutter: 2rem;
 
   --shadow-float: 0 8px 30px rgb(0 0 0 / 0.08);
   --shadow-frame: 0 18px 50px rgb(0 0 0 / 0.12);

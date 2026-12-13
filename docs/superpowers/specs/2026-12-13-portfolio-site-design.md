@@ -47,9 +47,12 @@ than a template.
 - The preview image (`src/app/opengraph-image.png`) and its alt text repeat
   the headline, the domain and the project names. Regenerate both when any of
   those change.
-- Unknown project URLs render the 404 page with `noindex` but HTTP status 200:
-  the case study renders inside Suspense (for instant navigation), so the
-  response has started streaming before the slug is checked.
+- Case studies are prerendered and rendered without a Suspense boundary, so
+  their content is in the initial HTML. Because the whole page depends on the
+  slug, the route sets `instant = false`; links to it prefetch the page.
+- Unknown project URLs show the 404 page with `noindex`, but with HTTP status
+  200 in production (Cache Components streams the layout before the slug is
+  checked). Nothing links to them, so this is accepted.
 
 ## Architecture
 
@@ -58,7 +61,7 @@ than a template.
   content (ESLint enforces this). Content imports types from `src/lib` and
   from features, and `defineProjects` from the projects feature.
 - A case study is a record over the five parts defined once in
-  `case-study-sections.ts`, so skipping a part fails the type check. Its body
+  `case-study-parts.ts`, so skipping a part fails the type check. Its body
   is a list of typed blocks rendered by one exhaustive switch.
 - `defineProjects` rejects duplicate slugs when the content loads.
 - Images are statically imported next to their content, so Next.js knows their

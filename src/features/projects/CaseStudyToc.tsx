@@ -4,10 +4,7 @@ import { useMemo } from "react";
 
 import { useActiveSection } from "@/lib/use-active-section";
 
-import {
-  caseStudySections,
-  getCaseStudySectionId,
-} from "./case-study-sections";
+import { caseStudyParts, getCaseStudyPartId } from "./case-study-parts";
 
 type CaseStudyTocProps = {
   slug: string;
@@ -17,8 +14,8 @@ type CaseStudyTocProps = {
 export function CaseStudyToc({ slug }: CaseStudyTocProps) {
   const sections = useMemo(
     () =>
-      caseStudySections.map(({ key, label }) => ({
-        id: getCaseStudySectionId(slug, key),
+      caseStudyParts.map(({ key, label }) => ({
+        id: getCaseStudyPartId(slug, key),
         label,
       })),
     [slug],

@@ -1,6 +1,6 @@
 import type { ImageAsset } from "@/lib/image-asset";
 
-import type { CaseStudySectionKey } from "./case-study-sections";
+import type { CaseStudyPartKey } from "./case-study-parts";
 
 /** Each project's colour, used for its band, case-study header and phone stage. */
 export type ProjectTheme = "butter" | "sage" | "sky";
@@ -49,7 +49,7 @@ export type CaseStudy = {
   lede: string;
   details: readonly ProjectDetail[];
   facts: readonly [ProjectFact, ProjectFact, ProjectFact];
-  sections: Readonly<Record<CaseStudySectionKey, CaseStudySection>>;
+  sections: Readonly<Record<CaseStudyPartKey, CaseStudySection>>;
 };
 
 export type Project = {
