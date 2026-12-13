@@ -69,13 +69,14 @@ export function CaseStudyBlock({ block, theme }: CaseStudyBlockProps) {
 function PhaseList({ phases }: { phases: readonly Phase[] }) {
   return (
     // Lines run only between phases: a cross on two columns, rules on one.
+    // Each phase is centred in its cell.
     <ol className="my-2 grid sm:grid-cols-2">
       {phases.map((phase) => {
         const isDelivered = phase.status === "delivered";
         return (
           <li
             key={phase.name}
-            className="border-accent py-5 not-first:border-t sm:odd:pr-6 sm:even:border-l sm:even:pl-6 sm:nth-[-n+2]:border-t-0"
+            className="flex flex-col justify-center border-accent py-5 text-center not-first:border-t sm:px-6 sm:even:border-l sm:nth-[-n+2]:border-t-0"
           >
             <p
               className={joinClassNames(
