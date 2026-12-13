@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
 import type { ContactDetails } from "@/features/profile";
+import { newTabLinkAttributes } from "@/lib/new-tab-link";
 
 import { type ContactLink, getContactLinks } from "./contact-links";
 import { DesktopNav } from "./DesktopNav";
@@ -13,7 +14,10 @@ type SiteHeaderProps = {
   contact: ContactDetails;
 };
 
-/** Floating pill header: name, section links, contact links and resume. */
+/**
+ * Floating pill header: name, section links, contact links and resume. Contact
+ * links open in a new tab, so the site stays open behind them.
+ */
 export function SiteHeader({ name, contact }: SiteHeaderProps) {
   const links = getContactLinks(contact);
 
@@ -33,6 +37,7 @@ export function SiteHeader({ name, contact }: SiteHeaderProps) {
           <ButtonLink
             href={links.resume.href}
             icon={links.resume.icon}
+            newTab
             className="ml-1 max-lg:hidden"
           >
             Resume<span className="sr-only"> (PDF)</span>
@@ -49,6 +54,7 @@ function IconLink({ link }: { link: ContactLink }) {
     <a
       href={link.href}
       aria-label={link.label}
+      {...newTabLinkAttributes}
       className="grid size-10 place-items-center rounded-full hover:bg-foreground/8"
     >
       <Icon name={link.icon} />

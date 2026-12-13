@@ -32,7 +32,7 @@ export function DesktopNav() {
           aria-current={section.id === activeId ? "true" : undefined}
           data-label={section.label}
           // The hidden bold copy reserves the bold width, so links don't shift.
-          className="inline-grid justify-items-center px-4.5 py-0.5 text-ui text-foreground/70 transition-colors not-first:border-l-[1.5px] not-first:border-muted/35 after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)] hover:text-foreground aria-[current=true]:font-bold aria-[current=true]:text-accent"
+          className="inline-grid justify-items-center px-4.5 py-0.5 text-ui text-foreground/70 transition-colors not-first:border-l-[1.5px] not-first:border-accent after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)] hover:text-foreground aria-[current=true]:font-bold aria-[current=true]:text-accent"
         >
           {section.label}
         </SectionLink>

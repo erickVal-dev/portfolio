@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { joinClassNames } from "@/lib/class-names";
+import { newTabLinkAttributes } from "@/lib/new-tab-link";
 
 import { Icon, type IconName } from "./Icon";
 
@@ -17,6 +18,8 @@ type ButtonLinkProps = {
   icon?: IconName;
   /** For app routes: also prefetch the page's content, not just its shell. */
   prefetch?: boolean;
+  /** Opens the link in a new tab. */
+  newTab?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -30,9 +33,11 @@ export function ButtonLink({
   variant = "solid",
   icon,
   prefetch,
+  newTab,
   className,
   children,
 }: ButtonLinkProps) {
+  const target = newTab ? newTabLinkAttributes : undefined;
   const classNames = joinClassNames(
     "inline-flex items-center gap-2 font-semibold text-ui transition",
     variantClassNames[variant],
@@ -46,11 +51,11 @@ export function ButtonLink({
   );
 
   return isAppRoute(href) ? (
-    <Link href={href} prefetch={prefetch} className={classNames}>
+    <Link href={href} prefetch={prefetch} className={classNames} {...target}>
       {content}
     </Link>
   ) : (
-    <a href={href} className={classNames}>
+    <a href={href} className={classNames} {...target}>
       {content}
     </a>
   );

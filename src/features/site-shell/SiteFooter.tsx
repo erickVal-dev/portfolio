@@ -1,6 +1,7 @@
 import { Icon } from "@/components/ui/Icon";
 import type { ContactDetails } from "@/features/profile";
 import { siteSections } from "@/lib/navigation";
+import { newTabLinkAttributes } from "@/lib/new-tab-link";
 
 import { getContactLinks } from "./contact-links";
 
@@ -15,6 +16,7 @@ const headingId = "contact-heading";
 /**
  * Dark contact footer, on every page. It is the "Contact" section. On the dark
  * background the accent (links and the focus ring) switches to its light variant.
+ * Contact links open in a new tab.
  */
 export function SiteFooter({ name, location, contact }: SiteFooterProps) {
   const links = getContactLinks(contact);
@@ -35,6 +37,7 @@ export function SiteFooter({ name, location, contact }: SiteFooterProps) {
         </h2>
         <a
           href={links.email.href}
+          {...newTabLinkAttributes}
           className="inline-flex items-center gap-3 font-display text-email tracking-display wrap-anywhere text-accent underline-offset-[6px] hover:underline"
         >
           {contact.email}
@@ -45,6 +48,7 @@ export function SiteFooter({ name, location, contact }: SiteFooterProps) {
             <li key={link.href}>
               <a
                 href={link.href}
+                {...newTabLinkAttributes}
                 className="inline-flex items-center gap-2 hover:underline"
               >
                 <Icon name={link.icon} />

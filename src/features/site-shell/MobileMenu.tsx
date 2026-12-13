@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { Icon } from "@/components/ui/Icon";
 import { siteNavigation } from "@/lib/navigation";
+import { newTabLinkAttributes } from "@/lib/new-tab-link";
 
 import type { ContactLink } from "./contact-links";
 import { SectionLink } from "./SectionLink";
@@ -46,8 +47,7 @@ export function MobileMenu({ resume }: MobileMenuProps) {
     };
   }, [isOpen]);
 
-  const linkClassName =
-    "border-b border-muted/20 py-3.5 text-lg last:border-b-0";
+  const linkClassName = "border-b border-accent py-3.5 text-lg last:border-b-0";
 
   return (
     <div ref={containerRef} className="lg:hidden">
@@ -79,7 +79,12 @@ export function MobileMenu({ resume }: MobileMenuProps) {
             {section.label}
           </SectionLink>
         ))}
-        <a href={resume.href} onClick={close} className={linkClassName}>
+        <a
+          href={resume.href}
+          onClick={close}
+          className={linkClassName}
+          {...newTabLinkAttributes}
+        >
           {resume.label}
         </a>
       </nav>
