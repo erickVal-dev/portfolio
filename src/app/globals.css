@@ -104,7 +104,7 @@
  * Fades content in the first time it scrolls into view. RevealOnScroll (site
  * shell) sets data-reveal on <html> once it runs and data-revealed on each
  * element as it enters, so content stays visible without JavaScript, content
- * already on screen at load never fades, and reduced motion turns it off.
+ * already on screen at load never fades and reduced motion turns it off.
  */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {

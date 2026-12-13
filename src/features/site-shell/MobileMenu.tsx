@@ -15,7 +15,7 @@ type MobileMenuProps = {
 
 /**
  * Menu button and panel for narrow screens. Closes on a link, on Escape (focus
- * returns to the button), and when a tap or keyboard focus lands outside it.
+ * returns to the button) and when a tap or keyboard focus lands outside it.
  */
 export function MobileMenu({ resume }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);

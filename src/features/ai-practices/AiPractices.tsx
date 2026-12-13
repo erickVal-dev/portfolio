@@ -11,7 +11,7 @@ type AiPracticesProps = {
 /**
  * Practices grouped by "what worked" and "what I watch for": a table on wide
  * screens, stacked rows on narrow ones. A burgundy cross divides the groups
- * from each other and from their practices, and every cell is centred. Its
+ * from each other and from their practices and every cell is centred. Its
  * columns are the ones the experience timeline uses (the rail, title column
  * and gutter tokens).
  */

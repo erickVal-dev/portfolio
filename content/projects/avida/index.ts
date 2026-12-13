@@ -74,12 +74,12 @@ export const avida: Project = {
           { kind: "subheading", text: "The problem" },
           {
             kind: "paragraph",
-            text: "Our analytics showed that many new clients didn’t explore the app in their first days. The team saw that early drop-off as a risk for engagement once coaching started, and for cancellations after the first month.",
+            text: "Our analytics showed that many new clients didn’t explore the app in their first days. The team saw that early drop-off as a risk for engagement once coaching started and for cancellations after the first month.",
           },
           { kind: "subheading", text: "What I built" },
           {
             kind: "paragraph",
-            text: "Clients often opened the app before coaching started. The first-steps checklist shows what’s done and what comes next, and each step opens the screen where it gets done. Steps that need a coach stay locked until coaching begins, so nobody hits a dead end.",
+            text: "Clients often opened the app before coaching started. The first-steps checklist shows what’s done and what comes next and each step opens the screen where it gets done. Steps that need a coach stay locked until coaching begins, so nobody hits a dead end.",
           },
           { kind: "subheading", text: "The result" },
           {
@@ -141,12 +141,12 @@ export const avida: Project = {
           },
           {
             kind: "paragraph",
-            text: "The product team also asked to copy every chat message into the same collection, so an AI could read a client’s whole history in one place. I pushed back: it would duplicate our largest collection, and messages could already be fetched from the chat collection when needed. A teammate’s work pulling key client facts out of the messages was the better source, and the team agreed.",
+            text: "The product team also asked to copy every chat message into the same collection, so an AI could read a client’s whole history in one place. I pushed back: it would duplicate our largest collection and messages could already be fetched from the chat collection when needed. A teammate’s work pulling key client facts out of the messages was the better source and the team agreed.",
           },
           { kind: "subheading", text: "The result" },
           {
             kind: "paragraph",
-            text: "User History gave coaches and their assistants one place to review a client, helped us debug problems, and later became a source of client context for AI agents.",
+            text: "User History gave coaches and their assistants one place to review a client, helped us debug problems and later became a source of client context for AI agents.",
           },
         ],
       },
@@ -169,7 +169,7 @@ export const avida: Project = {
           {
             kind: "flow",
             steps: [
-              "A client writes to support, and Pylon opens a ticket",
+              "A client writes to support and Pylon opens a ticket",
               "Pylon sends the client’s name, email and phone to our endpoint",
               "The endpoint finds the client in our database",
               "A runbook adds their email, dashboard link and subscription status to the ticket",
@@ -200,7 +200,7 @@ export const avida: Project = {
               screens: [
                 {
                   image: paymentsAndInvoices,
-                  alt: "Avida payments and invoices screen: the saved card with an edit button, and two paid invoices",
+                  alt: "Avida payments and invoices screen: the saved card with an edit button and two paid invoices",
                 },
               ],
             },

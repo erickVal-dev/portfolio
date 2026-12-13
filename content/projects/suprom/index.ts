@@ -15,7 +15,7 @@ export const suprom: Project = {
     kind: "screenshot",
     screenshot: {
       image: home,
-      alt: "SUPROM home page: the navigation bar with project search, and the platform’s full name, Sistema Universitario de Proyectos Modulares",
+      alt: "SUPROM home page: the navigation bar with project search and the platform’s full name, Sistema Universitario de Proyectos Modulares",
     },
   },
   caseStudy: {
@@ -49,7 +49,7 @@ export const suprom: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "Students sent their capstone proposals and documents by email, and it wasn’t always clear where to send what. Board members told us that managing proposals over email got messy. In my semester there were around 25 proposals for Computer Engineering alone.",
+            text: "Students sent their capstone proposals and documents by email and it wasn’t always clear where to send what. Board members told us that managing proposals over email got messy. In my semester there were around 25 proposals for Computer Engineering alone.",
           },
           {
             kind: "callout",
@@ -75,11 +75,11 @@ export const suprom: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "The original plan, for four people, covered the proposal flows and requirements of several degree programs. Mid-project, the team went from four people to two: one member left, and another stopped delivering, including the requirements document, and was taken off the project.",
+            text: "The original plan, for four people, covered the proposal flows and requirements of several degree programs. Mid-project, the team went from four people to two: one member left and another stopped delivering (including the requirements document) and was taken off the project.",
           },
           {
             kind: "paragraph",
-            text: "With half the team and a fixed graduation date, we narrowed the scope to Computer Engineering, and I took over the missing work. We had to defend the smaller team and scope to the board, and they accepted the changes.",
+            text: "With half the team and a fixed graduation date, we narrowed the scope to Computer Engineering and I took over the missing work. We had to defend the smaller team and scope to the board and they accepted the changes.",
           },
           { kind: "subheading", text: "What we kept" },
           {
@@ -87,7 +87,7 @@ export const suprom: Project = {
             items: [
               "Sign-in limited to students and university staff",
               "Proposal registration in steps, with team members and documents",
-              "Project status, and comments from reviewers",
+              "Project status and comments from reviewers",
               "Search across past projects",
               "A chatbot that answers common questions",
             ],
@@ -102,7 +102,7 @@ export const suprom: Project = {
               kind: "screenshot",
               screenshot: {
                 image: projectRegistration,
-                alt: "SUPROM proposal registration form, empty, with fields for the project lead’s name, student code, degree program, WhatsApp, institutional email and semester, and a button to add team members",
+                alt: "SUPROM proposal registration form, empty, with fields for the project lead’s name, student code, degree program, WhatsApp, institutional email and semester and a button to add team members",
               },
             },
             caption:
@@ -115,7 +115,7 @@ export const suprom: Project = {
         blocks: [
           {
             kind: "paragraph",
-            text: "We presented SUPROM as our capstone project, the reduced scope was accepted, and we graduated on time.",
+            text: "We presented SUPROM as our capstone project, the reduced scope was accepted and we graduated on time.",
           },
           {
             kind: "paragraph",
@@ -124,7 +124,7 @@ export const suprom: Project = {
         ],
       },
       lessons: {
-        title: "Act on warning signs early, and plan the handover",
+        title: "Act on warning signs early and plan the handover",
         blocks: [
           {
             kind: "paragraph",

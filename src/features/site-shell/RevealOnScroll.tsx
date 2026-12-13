@@ -9,7 +9,7 @@ const ENTRY_MARGIN = "0px 0px -10% 0px";
 
 /**
  * Drives the `reveal` utility (globals.css). Elements on screen at load are
- * shown as they are; the rest, and the content of pages opened later, fade in
+ * shown as they are; the rest and the content of pages opened later fade in
  * the first time they scroll into view. Renders nothing.
  */
 export function RevealOnScroll() {

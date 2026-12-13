@@ -4,7 +4,7 @@ export const aiPractices: AiPracticesContent = {
   intro: {
     label: "How I work with AI",
     title: "A fast teammate I always check.",
-    description: "What has worked for me, and what I still watch for.",
+    description: "What has worked for me and what I still watch for.",
   },
   groups: [
     {
@@ -15,7 +15,7 @@ export const aiPractices: AiPracticesContent = {
           icon: "repeat",
           title: "Turning repeated work into a team tool",
           description:
-            "While leading the migration of our server functions off a deprecated Node version, I turned my own agent sessions into a reusable skill after the first 50 of about 200. I shared it with the team, and the remaining 150 or so were all migrated with it.",
+            "While leading the migration of our server functions off a deprecated Node version, I turned my own agent sessions into a reusable skill after the first 50 of about 200. I shared it with the team and the remaining 150 or so were all migrated with it.",
         },
         {
           icon: "sparkles",
