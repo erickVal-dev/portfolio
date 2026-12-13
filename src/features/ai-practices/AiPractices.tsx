@@ -10,9 +10,10 @@ type AiPracticesProps = {
 
 /**
  * Practices grouped by "what worked" and "what I watch for": a table on wide
- * screens, stacked rows on narrow ones. Burgundy lines run only between cells,
- * and every cell is centred. Its columns are the ones the experience timeline
- * uses (the rail, title column and gutter tokens).
+ * screens, stacked rows on narrow ones. Burgundy lines run only between the
+ * columns and between the groups, and every cell is centred. Its columns are
+ * the ones the experience timeline uses (the rail, title column and gutter
+ * tokens).
  */
 export function AiPractices({ id, content }: AiPracticesProps) {
   return (
@@ -37,10 +38,7 @@ export function AiPractices({ id, content }: AiPracticesProps) {
               className="reveal border-accent not-first-of-type:border-t max-lg:block"
             >
               {group.practices.map((practice, index) => (
-                <tr
-                  key={practice.title}
-                  className="border-accent not-first:border-t max-lg:block"
-                >
+                <tr key={practice.title} className="max-lg:block">
                   {index === 0 && (
                     <th
                       scope="rowgroup"
